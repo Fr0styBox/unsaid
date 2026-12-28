@@ -2,7 +2,7 @@
 
 # Unsaid
 
-**The QA department for companies that sell legal AI. After every update, it shows what broke and which change did it.**
+**The 24/7 QA department for companies that ship AI products.** After every update, it shows what broke and which change did it.
 
 **[Open the live demo](https://sudarsh3301.github.io/unsaid/)** · [Ask for a pilot](https://github.com/Sudarsh3301/unsaid/issues/new?title=Pilot)
 
@@ -10,17 +10,21 @@
 
 ## The update that nobody complained about
 
-A legal AI got an update: a cheaper search tool, and the instruction "be quick". No errors. No complaints. But wrong answers went from 14 to 24 of 60.
+In our demo, a legal AI got an update: a cheaper search tool, and the instruction "be quick". No errors. No complaints. The next morning, a lawyer asks: "The law forces us to disclose their information. Must we tell the other side?"
+
+The old version says yes, clause 36. The new version says that the NDA does not say. The new version is wrong.
 
 ![One of 15 changed answers. The old version found the duty to give notice in clause 36. The new version says that the NDA does not say.](docs/changed-answers.png)
 
-Unsaid found the 15 answers that changed, and saw that 13 of them are the same problem. Then we took back one change at a time. The cheap tool was fine. **"Be quick" did it.**
+Unsaid compared 60 jobs and found 15 changed answers. 13 of them are 1 problem: the AI stopped its search too early.
+
+The cheap tool was the obvious suspect. We took it back: 24 wrong answers became 23. The tool was innocent. Then we took back "be quick": 24 became 16. **That was the cause.**
 
 ![Wrong answers out of 60: before 14, after 24, undo the search tool 23, undo the instructions 16.](docs/cause.png)
 
 ## 60 jobs, not 60 answers
 
-A normal legal test set needs a lawyer to write every right answer. This one needs only the jobs, because your old version is the reference.
+A normal test set needs an expert to write every right answer. This one needs only the jobs, because your old version is the reference.
 
 1. **Run.** After each update, you run the same jobs on the old and the new version.
 2. **Compare.** Unsaid reads the logs and compares what each version did.
@@ -28,14 +32,16 @@ A normal legal test set needs a lawyer to write every right answer. This one nee
 4. **Undo.** You take back 1 change at a time: the prompt, a tool, the model. Unsaid names the change that did it.
 5. **Learn.** Your team confirms or rejects a flag, and the engine gets better at your product.
 
-A client complains? Add 1 job of that type. The set grows with your product.
+A customer complains? Add 1 job of that type. The set grows with your product.
 
 | Today | With Unsaid |
 |---|---|
-| A client finds the failure | You find it on the day of the update |
+| A customer finds the failure | Your team finds it on the day of the update |
 | An engineer reads runs, one by one | The failures come in groups |
-| The team guesses the cause, or buys a bigger model | One change is taken back, and you see the result |
+| The team blames the obvious suspect | One change is taken back, and you see the result |
 | A strong AI model reads 50,000 runs for $864 (Claude Sonnet) | 160 KB on your own machine scores them in about 5 seconds |
+
+**Why not an AI judge?** It gives an opinion on what your AI said, and a wrong answer can sound right. Unsaid compares what your AI did, takes back 1 change, and checks if the old answers return.
 
 ## The engine: 14 signals, no words
 
@@ -67,7 +73,7 @@ A real run. The agent fixed 3 things and stopped, with no error. All 6 other run
 - **No answer key and no AI judge.** Right results repeat across versions more often than wrong ones, and 3 versions are enough to start.
 - **Less to read.** On phone support, QA can skip 85% of the finished runs, and 99% of those are right.
 - **A failure that was on no list.** After an update, a phone support agent asked customers to pay a bill that they never asked about: 0 of 456 runs before, 175 after. 55 of those runs passed the official test. We found it when we read the runs with AI, and then counted it with one simple rule.
-- **Your documents stay with you.** The check runs on your own jobs, and it can keep counts only: 912 runs became 21 KB.
+- **Your documents stay with you.** The check runs on your own machine, and it can keep counts only: 912 runs became 21 KB.
 
 ## Try it
 
@@ -94,7 +100,7 @@ The tool ranks the changed answers with the engine, highest risk first. One line
 
 ## Start with us
 
-A pilot takes 2 weeks. Bring 60 jobs, or start with the 60 public contracts in this repository, and the logs of 2 versions. **It worked if we show you 1 broken answer that your team did not know about.** [Ask for a pilot](https://github.com/Sudarsh3301/unsaid/issues/new?title=Pilot).
+A pilot takes 2 weeks. Bring 60 jobs and the logs of 2 versions. Legal AI teams can start with the 60 public contracts in this repository. **It worked if we show you 1 broken answer that your team did not know about.** [Ask for a pilot](https://github.com/Sudarsh3301/unsaid/issues/new?title=Pilot).
 
 ## Data and next steps
 
