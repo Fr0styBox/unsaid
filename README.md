@@ -12,6 +12,12 @@ You ship new prompts, tools and models every week. When software fails, it crash
 
 A strong model reads what your AI *said*. Unsaid looks at what it *did*. It compares each run with 6 other runs of the same job, from your old versions or from repeats, and measures 14 differences. Did the others end the same way? What did most of them change that this one did not?
 
+![X-ray of one phone support run. The agent fixed 3 of 4 things. The 6 other runs also turned off the VPN, so this run shows a hole. The 14 signals raise the risk from 11% to 86%. The run really failed.](docs/xray.png)
+
+A real run. The agent fixed 3 things and stopped, with no error. All 6 other runs also turned off the VPN. The hole raises the risk from 11% to 86%, and the run really failed. [See it for legal AI and a coding agent](https://sudarsh3301.github.io/unsaid/#xray).
+
+![The engine: logs, fingerprints, compare with 6 other runs, 14 signals, risk, your team. The answers of the team teach the 14 signals.](docs/engine.png)
+
 **It never sees a word, a tool name or your product.** So it works on a new product on day 1, without labels, and then it learns from what your team confirms.
 
 | Its top flags are really silent failures | Random pick | **Day 1, no labels** | **After 200 confirmed runs** | All runs confirmed |
