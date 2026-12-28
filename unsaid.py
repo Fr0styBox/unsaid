@@ -48,7 +48,7 @@ def report(r):
     if r["no_answer"]: print(f"The new version gave no answer for: {', '.join(r['no_answer'])}")
     if r["wrong"][0] is not None: print(f"Wrong answers: {r['wrong'][0]} -> {r['wrong'][1]}.")
     for b, js in sorted(r["groups"].items(), key=lambda x: -len(x[1])):
-        js = sorted(js, key=lambda j: (-r["risk"][j], j)); j = js[0]; print(f"\n{len(js)} x  now says {b}   (highest risk first: {', '.join(js)})\n     {j} old: {O[j][2]}\n     {j} new: {W[j][2]}")
+        js = sorted(js, key=lambda j: (-r["risk"][j], j)); j = js[0]; print(f"\n{len(js)} x  now say '{b}'   (highest risk first: {', '.join(js)})\n     {j} old: {O[j][2]}\n     {j} new: {W[j][2]}")
     if r["undo"]: print()
     for u in r["undo"]: print(f"Undo {u['change']}: {u['came_back']} of {r['changed']} answers come back" + (f", {u['wrong']} wrong" if u["wrong"] is not None else "") + f", {u['calls']} tool calls for each job" + (f". Warning: {u['missing']} jobs are missing in this log" if u["missing"] else ""))
     if r["undo"]: print(f"\nVerdict: {'take back the ' + r['guilty'] if r['guilty'] else 'not clear yet. Do not guess, run more test jobs or passes'}.")

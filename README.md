@@ -1,22 +1,41 @@
+![Unsaid: 60 jobs, not 60 answers. 15 of 60 answers changed after an update, with 0 errors and 0 complaints.](docs/cover.png)
+
 # Unsaid
 
-**The QA department for companies that sell legal AI.**
+**The QA department for companies that sell legal AI. After every update, it shows what broke and which change did it.**
 
-You ship new prompts, tools and models every week. When software fails, it crashes. When AI fails, it still sounds smart, so your dashboards stay green and your client finds out first. Unsaid reads every run, finds what broke after each update, and shows which change did it.
+**[Open the live demo](https://sudarsh3301.github.io/unsaid/)** · [Ask for a pilot](https://github.com/Sudarsh3301/unsaid/issues/new?title=Pilot)
 
-**[Open the live demo](https://sudarsh3301.github.io/unsaid/)**
+`RUN → COMPARE → GROUP → UNDO → LEARN`
 
-![One of 15 changed answers. The old version found the duty to give notice in clause 36. The new version says that the NDA has no such duty.](docs/changed-answers.png)
+## The update that nobody complained about
+
+A legal AI got an update: a cheaper search tool, and the instruction "be quick". No errors. No complaints. But wrong answers went from 14 to 24 of 60.
+
+![One of 15 changed answers. The old version found the duty to give notice in clause 36. The new version says that the NDA does not say.](docs/changed-answers.png)
+
+Unsaid found the 15 answers that changed, and saw that 13 of them are the same problem. Then we took back one change at a time. The cheap tool was fine. **"Be quick" did it.**
+
+![Wrong answers out of 60: before 14, after 24, undo the search tool 23, undo the instructions 16.](docs/cause.png)
 
 ## 60 jobs, not 60 answers
 
-Keep a fixed set of jobs for your AI, each with a contract and a question. A normal legal test set needs a lawyer to write every right answer. This one needs only the jobs, because your old version is the reference.
+A normal legal test set needs a lawyer to write every right answer. This one needs only the jobs, because your old version is the reference.
 
-1. After each update, run the same jobs on the old and the new version.
-2. Unsaid compares what each version did, and groups what changed.
-3. Take back 1 change at a time. Unsaid names the change that did it.
+1. **Run.** After each update, you run the same jobs on the old and the new version.
+2. **Compare.** Unsaid reads the logs and compares what each version did.
+3. **Group.** 13 changed answers become 1 problem, not 13 tickets.
+4. **Undo.** You take back 1 change at a time: the prompt, a tool, the model. Unsaid names the change that did it.
+5. **Learn.** Your team confirms or rejects a flag, and the engine gets better at your product.
 
-You get the cause, not only a lower score. When a client complains, add 1 job of that type, so the set grows with your product. Start with the 60 public contracts in this repository, then add your own.
+A client complains? Add 1 job of that type. The set grows with your product.
+
+| Today | With Unsaid |
+|---|---|
+| A client finds the failure | You find it on the day of the update |
+| An engineer reads runs, one by one | The failures come in groups |
+| The team guesses the cause, or buys a bigger model | One change is taken back, and you see the result |
+| A strong AI model reads 50,000 runs for $864 (Claude Sonnet) | 160 KB on your own machine scores them in about 5 seconds |
 
 ## The engine: 14 signals, no words
 
@@ -36,43 +55,19 @@ A real run. The agent fixed 3 things and stopped, with no error. All 6 other run
 | Coding agents | 40% | **84%** | **95%** | 97% |
 | Web shop | 26% | **91%** | **92%** | 92% |
 
-A text model that learned on other products is close to a coin toss on a new one (AUROC 0.54). The engine reaches 0.81 on average over 5 products, with no labels.
+## More results
 
-## Why it can be your QA department
+**5 products, 27,000 runs, about 50 agent versions.** Legal AI, phone support, web shop, airline and coding agents.
 
-| | A QA person | A strong AI model as judge | **Unsaid** |
-|---|---|---|---|
-| **Scale:** 50,000 runs | 50 a day | yes | **scored in about 5 seconds, 1 processor core** |
-| **Cost** for these 50,000 runs | a salary | $864 (Claude Sonnet) | **almost nothing: 160 KB on your own machine** |
-| **Works on any product** | after training | yes | **5 products, 27,000 runs, about 50 agent versions** |
-
-## What the department does
-
-1. **Finds.** It reads the logs of the same jobs on the old and the new version, and compares what each one did.
-2. **Groups.** 13 of 15 changed answers become 1 problem, not 13 tickets.
-3. **Shows the cause.** You rerun the jobs with one change taken back: the prompt, a tool, the model. The change that brings the old answers back is the guilty one.
-4. **Learns.** Your team confirms or rejects a flag, and the engine gets better at your product.
-5. **Forgets.** Law firms ask for zero data retention. It keeps counts, not text: 912 runs became 21 KB.
-
-## What it found
-
-**A legal AI.** An update brought a cheaper search tool and the instruction "be quick". Wrong answers went from 14 to 22 of 60 (average of 4 runs), with no error. The cheap tool was fine. "Be quick" did it.
-
-![Wrong answers out of 60: before 14, after 22, undo the search tool 23, undo the instructions 16.](docs/cause.png)
-
-**A phone support agent.** After an update it asked customers to pay a bill that they never asked about: 0 of 456 runs before, 175 after. 55 of those runs passed the official test. This failure was on no list.
-
-## Results
-
-| | Simple signals | AI judge (Claude Sonnet) | **Unsaid** |
-|---|---|---|---|
-| Names the better of 2 versions, coding agents ([AppWorld](https://appworld.dev)) | 55% to 91% | | **97%** |
-| Names the better of 2 versions, phone support ([tau2-bench](https://github.com/sierra-research/tau2-bench)) | 56% to 92% | | **94%** |
-| Wrong legal answers found, of 24 | 3 | 8 | **13** |
+| | Simple signals | **Unsaid** |
+|---|---|---|
+| Names the better of 2 versions, coding agents ([AppWorld](https://appworld.dev)) | 55% to 91% | **97%** |
+| Names the better of 2 versions, phone support ([tau2-bench](https://github.com/sierra-research/tau2-bench)) | 56% to 92% | **94%** |
 
 - **No answer key and no AI judge.** Right results repeat across versions more often than wrong ones, and 3 versions are enough to start.
 - **Less to read.** On phone support, QA can skip 85% of the finished runs, and 99% of those are right.
-- **Small on purpose.** We also tested a transformer with 149 million parameters. It added nothing to our small models.
+- **A failure that was on no list.** After an update, a phone support agent asked customers to pay a bill that they never asked about: 0 of 456 runs before, 175 after. 55 of those runs passed the official test. We found it when we read the runs with AI, and then counted it with one simple rule.
+- **Your documents stay with you.** The check runs on your own jobs, and it can keep counts only: 912 runs became 21 KB.
 
 ## Try it
 
@@ -89,17 +84,6 @@ Wrong answers: 14 -> 24.
 Verdict: take back the instructions.
 ```
 
-```bash
-python engine/engine.py
-```
-
-```text
-60 answers after the update. 24 are wrong, and no run gave an error.
-The engine flags 14, without an answer key:
-...
-11 of 14 are wrong. By chance it would be 6.
-```
-
 With your own logs:
 
 ```bash
@@ -108,9 +92,13 @@ python unsaid.py --old old.jsonl --new new.jsonl --undo "prompt=undo_prompt.json
 
 The tool ranks the changed answers with the engine, highest risk first. One line for each tool call: `{"job": "J001", "tool": "find", "args": ["notice"], "out": "..."}`. The line with the tool `answer` holds the final answer as a short label, such as yes, no or a category.
 
+## Start with us
+
+A pilot takes 2 weeks. Bring 60 jobs, or start with the 60 public contracts in this repository, and the logs of 2 versions. **It worked if we show you 1 broken answer that your team did not know about.** [Ask for a pilot](https://github.com/Sudarsh3301/unsaid/issues/new?title=Pilot).
+
 ## Data and next steps
 
-The demo uses recorded runs: our own small legal agent on 60 public NDAs, and public runs of phone support and coding agents. Next: free-text answers, live traffic, and a better answer for the user while he is still in the chat.
+The demo uses recorded runs: our own small legal agent on 60 public NDAs (we ran the new version 4 times: 22, 24, 17 and 25 wrong, and the story uses the second pass), and public runs of phone support and coding agents. Next: free-text answers, live traffic, and a better answer for the user while he is still in the chat.
 
 Every test: [the engine](phone/results/E17.md), [versions](phone/results/E16.md), [single runs](phone/results/E15.md), [all results](phone/results). Run them yourself: [engine](engine/bench.py), [phone](phone/README.md), [versions](versions/README.md).
 

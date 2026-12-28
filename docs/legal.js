@@ -487,8 +487,8 @@ window.LEGAL = {
    "calls": 9.7
   },
   "after": {
-   "wrong": 22.0,
-   "calls": 5.6
+   "wrong": 24,
+   "calls": 5.5
   },
   "no_search": {
    "wrong": 23,

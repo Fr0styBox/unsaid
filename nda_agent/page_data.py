@@ -19,8 +19,8 @@ for j in A:
 ch = [x for x in jobs if x["changed"]]; lost = [x for x in ch if x["new"]["answer"] == "silent"]
 suspects = {r: [j for j in A if R[r][j][0] != R["before"][j][0]] for r in NN}; right = {r: sum(R[r][j][0] != K[j]["answer"] for j in s) for r, s in suspects.items()}
 rnd = lambda v: round(v, 1)
-bars = {k: dict(wrong=w, calls=rnd(c)) for k, w, c in (("before", wrong("before"), calls("before")), ("after", avg(wrong), avg(calls)), ("no_search", wrong("undo_search"), calls("undo_search")), ("no_instructions", wrong("undo_instructions"), calls("undo_instructions")))}
-assert bars["after"]["wrong"] == 22 and bars["before"]["wrong"] == 14
+bars = {k: dict(wrong=w, calls=rnd(c)) for k, w, c in (("before", wrong("before"), calls("before")), ("after", wrong(SHOW), calls(SHOW)), ("no_search", wrong("undo_search"), calls("undo_search")), ("no_instructions", wrong("undo_instructions"), calls("undo_instructions")))}
+assert bars["after"]["wrong"] == 24 and bars["before"]["wrong"] == 14
 out = dict(jobs=jobs, n=len(A), changed=len(ch), lost=len(lost), new_wrong=sum(x["new"]["answer"] != x["key"] for x in ch), wrong_total=wrong(SHOW),
            signs=dict(calls=[rnd(calls("before")), rnd(calls(SHOW))], silent=[silent("before"), silent(SHOW)]), bars=bars, passes=[wrong(r) for r in NN],
            ask_old=dict(flags=rnd(sum(map(len, suspects.values())) / 4), caught=sum(right.values()) / 4, right=round(100 * sum(right.values()) / sum(map(len, suspects.values())))),
