@@ -2,9 +2,11 @@
 
 # Unsaid
 
-**The 24/7 QA department for companies that ship AI products.** After every update, it shows what broke and which change did it.
+**Your AI workflow got an update last night. Something broke? Why wait for frustrated users and angry complaints?**
 
-**[Open the live demo](https://sudarsh3301.github.io/unsaid/)** · [Ask for a pilot](https://github.com/Sudarsh3301/unsaid/issues/new?title=Pilot)
+Unsaid is the 24/7 QA department for companies that ship AI products. After every update, it shows what broke and which change did it.
+
+**[Open the live demo](https://sudarsh3301.github.io/unsaid/)**
 
 `RUN → COMPARE → GROUP → UNDO → LEARN`
 
@@ -18,28 +20,26 @@ The old version says yes, clause 36. The new version says that the NDA does not 
 
 Unsaid compared 60 jobs and found 15 changed answers. 13 of them are 1 problem: the AI stopped its search too early.
 
-The cheap tool was the obvious suspect. We took it back: 24 wrong answers became 23. The tool was innocent. Then we took back "be quick": 24 became 16. **That was the cause.**
+The cheap tool was the obvious suspect. We took it back: still 23 wrong answers, and the AI still made only 4.3 tool calls per job. The tool was innocent. Then we took back "be quick": 16 wrong answers, and 9.4 tool calls per job, almost the 9.7 from before the update. **That was the cause.**
 
 ![Wrong answers out of 60: before 14, after 24, undo the search tool 23, undo the instructions 16.](docs/cause.png)
 
-## 100 alarms. How many are real?
+## 100 alarms. 85 are real.
 
-![Precision when each method flags its top 10% of runs. Heuristics 40, TF-IDF with logistic regression 57, ModernBERT 62, Jev 83, Unsaid with Jev 90.](docs/benchmark.png)
+![Of 100 alarms, how many are real failures? Picked at random 33, heuristics 40, ModernBERT 62, Unsaid 85.](docs/benchmark.png)
 
-tau2-bench retail and airline, 2,196 runs, held-out tasks. The engine alone, with no labels and no model call, reaches **84%** precision. With [Jev](https://typesafe.ai) as a second opinion, it reaches **90%**.
+No labels, no GPU, no model call. The engine compares runs of the same job, and scores 50,000 runs in 5 seconds on 1 CPU core.
 
-On the legal agent, 24 answers were wrong. An LLM judge (Claude Sonnet) found 8, Jev with the contract 14, and **Unsaid + Jev 16**. [Method and all rows](phone/results/E18.md).
-
-## Cost and speed
-
-| To score 50,000 runs | Precision | Time | API cost | Runs on |
+| 2,196 public runs of retail and airline agents | Real, of 100 alarms | Time for 50,000 runs | API cost | Needs |
 |---|---|---|---|---|
-| LLM judge, Claude Sonnet | n/a | n/a | $623 | API |
-| ModernBERT, 149M | 62% | 4.5 hours | $0 | 1 laptop GPU |
-| Jev | 83% | 2.7 hours | $13 | API |
-| **Unsaid engine** | **84%** | **5 seconds** | **$0** | **1 CPU core** |
+| Heuristics: errors, length, latency | 40 | not timed | $0 | labels |
+| TF-IDF + logistic regression | 57 | not timed | $0 | labels |
+| ModernBERT, 149M | 62 | 4.5 hours | $0 | labels, GPU |
+| [Jev](https://typesafe.ai) | 83 | 2.7 hours | $13 | labels, API |
+| **Unsaid engine** | **85** | **5 seconds** | **$0** | 4 runs per job |
+| **Unsaid + Jev** | **89** | 2.7 hours | $13 | labels, API |
 
-The 5 seconds go from raw logs (0.66 GB) to scores. [How we measured](phone/results/E20.md).
+On the legal agent, 24 answers were wrong. An LLM judge (Claude Sonnet) found 8, and Unsaid with Jev found 16. [Method](phone/results/E18.md), [cost and speed](phone/results/E20.md).
 
 ## Zero data retention
 
@@ -74,7 +74,7 @@ A customer complains? Add 1 job of that type. The set grows with your product.
 
 ## The engine: 14 signals, no words
 
-A strong model reads what your AI *said*. Unsaid looks at what it *did*. It compares each run with 6 other runs of the same job, from your old versions or from repeats, and measures 14 differences. Did the others end the same way? What did most of them change that this one did not?
+A strong model reads what your AI *said*. Unsaid looks at what it *did*. It compares each run with other runs of the same job, from your old versions or from repeats, and measures 14 differences. Did the others end the same way? What did most of them change that this one did not?
 
 ![X-ray of one phone support run. The agent fixed 3 of 4 things. The 6 other runs also turned off the VPN, so this run shows a hole. The 14 signals raise the risk from 11% to 86%. The run really failed.](docs/xray.png)
 
@@ -125,10 +125,6 @@ python unsaid.py --old old.jsonl --new new.jsonl --undo "prompt=undo_prompt.json
 ```
 
 The tool ranks the changed answers with the engine, highest risk first. One line for each tool call: `{"job": "J001", "tool": "find", "args": ["notice"], "out": "..."}`. The line with the tool `answer` holds the final answer as a short label, such as yes, no or a category.
-
-## Start with us
-
-A pilot takes 2 weeks. Bring 60 jobs and the logs of 2 versions. Legal AI teams can start with the 60 public contracts in this repository. **It worked if we show you 1 broken answer that your team did not know about.** [Ask for a pilot](https://github.com/Sudarsh3301/unsaid/issues/new?title=Pilot).
 
 ## Data and next steps
 
