@@ -47,9 +47,39 @@ A log has 1 line for each tool call: `{"job": "J001", "tool": "find", "args": ["
 
 **A phone support agent** (public tau2-bench runs). After an update, the agent asked customers to pay a bill that they did not ask about: 0 of 456 runs before, 175 after. 55 of those runs passed the official test.
 
+## What we can show today
+
+Unsaid makes 3 promises. This is the evidence for each one, and what is still open.
+
+| Promise | Shown | Still open |
+|---|---|---|
+| **1. It finds the silent failure and its cause** | Legal AI: 15 changed answers, 13 of them wrong, no error. Undoing one change at a time finds the instructions | The offer of a better answer to a user, while he is still in the chat |
+| **2. It learns new kinds** | Payment requests that nobody asked for were on no list. After 10 confirmed cases of a new kind, it finds 60% of the next ones | Early: tested on recorded phone support runs, not live |
+| **3. It keeps no client data** | 912 phone support runs became 21 KB of counts, with no message text | It has not run on client work |
+
 ## Benchmark
 
-The same runs for every method, on jobs that the trained models never saw.
+**Did the update make the product worse?** Unsaid compares what each version really did on the same jobs. A right result repeats, a wrong result almost never does. It needs no answer key and no AI judge.
+
+| How often is the better of 2 versions named? | Coding agents (AppWorld), 336 pairs | Phone support, 139 pairs |
+|---|---|---|
+| Fewer steps | 55% | 92% |
+| Fewer errors | 84% | 56% |
+| **Unsaid** | **97%** | **94%** |
+
+Steps work on one product and errors on the other. Comparing results works on both. With only 3 versions it is right in 95% and 90% of the pairs.
+
+**What does QA not need to read?** A run with the same result as 2 other versions is cleared.
+
+| | Coding agents | Phone support |
+|---|---|---|
+| Runs cleared | 52% | 85% |
+| Cleared runs that are right | 92.7% | 99.0% |
+| Without any check | 76.2% | 93.1% |
+
+Between 13% and 16% of the silent failures are in the cleared part, so a sample of it still needs a reader.
+
+**What is wrong in one run?** The trained models never saw the test jobs.
 
 | Task | Monitoring or simple rule | Pretrained transformer | Claude Sonnet as judge | **Unsaid** |
 |---|---|---|---|---|
@@ -58,11 +88,11 @@ The same runs for every method, on jobs that the trained models never saw.
 | Phone: names the missed problem first, 2,214 failed runs | 58% | 80% | | **84%** |
 | The same, on the 43 runs that Sonnet read | 77% | 81% | **88%** | 84% |
 
-- Unsaid compares: with the old version (legal) or with 3 more runs of the job (shop and airline). That costs more agent runs.
-- The model that names the problem is about 2 MB and reads about 1,500 traces a second on 1 processor core. Its labels are free: the steps that passing runs took and the failed run did not.
-- A larger pretrained model did not make our system better.
+- Comparing costs agent runs: the answers of the old version (legal), or 3 more runs of the job (shop and airline).
+- The model that names the problem is about 2 MB and reads about 1,500 runs a second on 1 processor core. Its labels are free: the steps that passing runs took and the failed run did not.
+- A larger pretrained model did not make the system better.
 
-All rows are in [E15](phone/results/E15.md).
+All rows and limits: [versions](phone/results/E16.md), [single runs](phone/results/E15.md).
 
 ## How it works
 
@@ -79,8 +109,10 @@ All rows are in [E15](phone/results/E15.md).
 - 60 jobs is a small test. Without an answer key, the verdict was right in 2 of 4 passes and "not clear" in the other 2. We set that rule after we saw these passes.
 - If the old and the new version make the same mistake, comparing them shows nothing. In 11 of 60 jobs the new version was wrong in the same way in all 4 passes.
 - The runs in this repository are recorded.
+- The 27 AppWorld agents are products of different teams. They stand in for versions of one product. Their runs are not in this repository, because the licence allows public copies only in encrypted form.
+- Without an answer key, undoing a change does not find the cause on AppWorld. Two old designs often make the same mistake.
 
-All results, also the ones that failed, are in [`phone/results`](phone/results). Data credits are in [THIRD_PARTY.md](THIRD_PARTY.md). To run the phone support part, see [phone/README.md](phone/README.md).
+All results, also the ones that failed, are in [`phone/results`](phone/results). Data credits are in [THIRD_PARTY.md](THIRD_PARTY.md). To run the phone support part, see [phone/README.md](phone/README.md). To compare versions, see [versions/README.md](versions/README.md).
 
 ## Licence
 
