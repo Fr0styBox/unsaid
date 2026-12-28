@@ -5,6 +5,7 @@
   python unsaid.py --old old.jsonl --fingerprint old.prints     then delete old.jsonl, and use --old old.prints at the next update
 
 A log has one line for each tool call: {"job": "J001", "tool": "find", "args": [...], "out": "..."}. The line with tool "answer" holds the answer in args[0].
+Add --also other.jsonl for the same jobs done by another agent or model: the ranking gets better.
 An undo log is the new version with one change taken back. No answer key is needed. With a key, wrong answers are counted too."""
 import argparse, collections, hashlib, json, os, secrets, sys
 from engine.engine import risk
@@ -41,7 +42,7 @@ def recall(path, logs, salt):  # old results from fingerprints: a result is know
         if mark(j, salt) in P: x = P[mark(j, salt)]; O[j] = (next((A[j][0] for A in logs if j in A and mark(j + "|" + str(A[j][0]), salt) == x["result"]), "(another answer)"), "", "(the log is deleted)"); c[j] = x["steps"]
     return O, c
 
-def check(old, new, undo, key=None, salt=None):
+def check(old, new, undo, key=None, salt=None, also=()):
     W, nc = read(new); O, oc = recall(old, [W] + [read(p)[0] for _, p in undo], salt) if salt else read(old); jobs = sorted(set(O) & set(W)); lost = sorted(set(O) - set(W))
     if not jobs: sys.exit("The old and the new log have no job in common")
     groups = collections.defaultdict(list)
@@ -55,8 +56,9 @@ def check(old, new, undo, key=None, salt=None):
     # guilty = taking it back restores half of the changed answers, and 1.5 times as many as the next change. If not: do not guess
     top = sorted(rows, key=lambda r: -r["came_back"]); best = top[0] if top else None
     clear = best and len(changed) >= 3 and best["came_back"] * 2 >= len(changed) and (len(top) == 1 or best["came_back"] >= 1.5 * top[1]["came_back"])
+    more = [read(p) for p in also]
     return dict(jobs=len(jobs), no_answer=lost, calls=[mean(oc, jobs), mean(nc, jobs)], groups=groups, changed=len(changed), wrong=[wrong(O), wrong(W)], undo=rows, guilty=best["change"] if clear else None, answers=(O, W),
-                risk={j: risk(run(W, nc, j), [run(A, c, j) for A, c in logs if j in A]) for j in jobs})
+                risk={j: risk(run(W, nc, j), [run(A, c, j) for A, c in logs if j in A], [run(A, c, j) for A, c in more if j in A]) for j in jobs})
 
 run = lambda A, c, j: (frozenset(), A[j][0], c[j], 0)   # what the engine sees: the result and the number of steps, no text
 mean = lambda c, jobs: round(sum(c[j] for j in jobs) / max(1, len(jobs)), 1)
@@ -78,11 +80,11 @@ def lessons(r):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--old"); p.add_argument("--new"); p.add_argument("--undo", action="append", default=[], metavar="NAME=LOG"); p.add_argument("--key"); p.add_argument("--save"); p.add_argument("--fingerprint", metavar="OUT"); p.add_argument("--demo", action="store_true"); a = p.parse_args()
+    p.add_argument("--old"); p.add_argument("--new"); p.add_argument("--undo", action="append", default=[], metavar="NAME=LOG"); p.add_argument("--also", action="append", default=[], metavar="LOG"); p.add_argument("--key"); p.add_argument("--save"); p.add_argument("--fingerprint", metavar="OUT"); p.add_argument("--demo", action="store_true"); a = p.parse_args()
     if a.demo:
         d = os.path.join(HERE, "nda_agent", "runs", "").replace("\\", "/"); a.old, a.new, a.key = d + "before.jsonl", d + "after_2.jsonl", HERE + "/nda_agent/key.json"; a.undo = ["search tool=" + d + "undo_search.jsonl", "instructions=" + d + "undo_instructions.jsonl"]
     if a.fingerprint and a.old: fingerprint(a.old, a.fingerprint, salt()); print(f"Saved {a.fingerprint}: salted hashes and step counts, no text. You can delete {a.old}. Keep unsaid.salt private."); sys.exit()
     if not (a.old and a.new): p.error("give --old and --new, or --demo")
     if any("=" not in u for u in a.undo): p.error("--undo needs NAME=LOG")
-    r = check(a.old, a.new, [u.split("=", 1) for u in a.undo], json.load(open(a.key, encoding="utf-8")) if a.key else None, salt() if a.old.endswith(".prints") else None); report(r)
+    r = check(a.old, a.new, [u.split("=", 1) for u in a.undo], json.load(open(a.key, encoding="utf-8")) if a.key else None, salt() if a.old.endswith(".prints") else None, a.also); report(r)
     if a.save: json.dump(lessons(r), open(a.save, "w", encoding="utf-8"), indent=1); print(f"\nSaved counts only: {a.save}")

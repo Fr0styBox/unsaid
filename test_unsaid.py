@@ -26,4 +26,10 @@ S = b"x" * 32; f = log(); fingerprint(R + "before.jsonl", f, S); raw = open(f).r
 for i in (1, 2, 3, 4):
     a, b = check(R + "before.jsonl", R + f"after_{i}.jsonl", undo), check(f, R + f"after_{i}.jsonl", undo, salt=S)
     assert (a["changed"], a["guilty"], a["calls"], a["undo"], dict(a["groups"]), a["risk"]) == (b["changed"], b["guilty"], b["calls"], b["undo"], dict(b["groups"]), b["risk"])
+# the engine: the day 1 risk is signals 1 and 2, and runs of other agents have 1 vote
+from engine.engine import risk, signals
+x, y, z = (frozenset("ab"), "", 3, 0), (frozenset("a"), "", 3, 0), (None, "", 0, 0)
+for r in (x, y): s = signals(r, [x, y, z, y]); assert abs(risk(r, [x, y, z, y]) - (1 - (s[0] + s[1]) / 2)) < 1e-9
+assert risk(z, [x, y, z]) == 1 and risk(x, [x]) == 0 and risk(x, [x], [z]) == .5
+assert check(R + "before.jsonl", R + "after_2.jsonl", undo, also=[R + "after_1.jsonl"])["changed"] == 15
 print("ok")

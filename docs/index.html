@@ -77,12 +77,12 @@ table{border-collapse:collapse;width:100%;margin-top:22px} th,td{text-align:righ
 <div class="bars" id="bars"></div>
 <div class="row" id="fix"><p class="verdict">Only this undo brings the old behaviour back. Keep the cheap tool, remove "be quick".</p><button class="act" id="again">Play again</button></div></section>
 
-<section id="benchmark"><h2>100 alarms. 85 are real.</h2>
+<section id="benchmark"><h2>100 alarms. 92 are real.</h2>
 <p class="lead">The test: public retail and airline agents. Each square is 1 alarm.<br><i class="key" style="background:var(--fill)"></i>Real failure <i class="key" style="background:var(--bad);margin-left:10px"></i>False alarm</p>
 <div class="w4" id="w4"></div>
 <p class="verdict">No labels, no GPU, no model call. It compares runs of the same job.</p>
 <div class="three"><div><strong>5 s</strong><p><b>to score 50,000 runs</b><br>From logs to scores, on 1 CPU core. So you can score every test run of every update.</p></div><div><strong>$0</strong><p><b>in API fees for scoring</b><br>An LLM judge needs about $620 of input tokens for the same 50,000 runs.</p></div><div><strong>5</strong><p><b>agent types, 1 engine</b><br>Legal, retail, airline, phone support and coding agents. 27,000 runs.</p></div></div>
-<p class="small" style="margin-top:22px;max-width:none">Tested on 2,196 public retail and airline runs. Add Jev, a decision model from TypeSafe, and it is 89. <a href="#engine">All methods and how we tested</a></p></section>
+<p class="small" style="margin-top:22px;max-width:none">Tested on 2,196 public retail and airline runs. Unsaid compares each run with 15 others of the same job: 3 by the same model, 12 by 3 other models. <a href="#engine">All methods and how we tested</a></p></section>
 
 <section id="zdr"><h2>Delete the logs. Keep the check.</h2>
 <p class="lead">The engine never needs the text. It only asks if 2 runs ended the same way, and a salted hash can answer that. That is how it fits a zero data retention policy.</p>
@@ -98,6 +98,7 @@ table{border-collapse:collapse;width:100%;margin-top:22px} th,td{text-align:righ
 <section id="start"><h2>60 jobs, not 60 answers.</h2>
 <p class="lead">Nobody writes an answer key. Your old version is the reference.</p>
 <ol class="steps"><li><b>Pick 60 jobs</b>Real tasks that end in an answer or a changed record. Legal AI teams can start with our 60 public contracts.</li><li><b>Run both versions</b>The old one and the new one, on the same jobs.</li><li><b>See what broke</b>The answers that changed, in groups, and the change that did it.</li></ol>
+<p class="verdict" style="margin-bottom:36px">Each release, each night, or live 24/7. It is 1 command: deploy it your way.</p>
 <p class="verdict" style="margin-bottom:10px">Why now: 62% of legal professionals in a 2026 survey use AI agents. A year before, almost none did.</p><p class="small" style="margin-bottom:26px"><a href="https://www.abajournal.com/news/article/legal-teams-increasingly-use-ai-but-worry-about-its-cost-new-report-shows">Disco survey, reported by the ABA Journal</a>. Legal AI companies are our first market.</p>
 <div class="row"><a class="go" href="https://github.com/Sudarsh3301/unsaid">Run it: open the code</a><a href="#engine">See the evidence</a></div></section>
 </main>
@@ -115,13 +116,14 @@ table{border-collapse:collapse;width:100%;margin-top:22px} th,td{text-align:righ
 <tr><th scope="row">TF-IDF + logistic regression</th><td>57</td><td>not timed</td><td>$0</td><td>labels</td></tr>
 <tr><th scope="row">ModernBERT, 149M</th><td>62</td><td>4.5 hours</td><td>$0</td><td>labels, GPU</td></tr>
 <tr><th scope="row">Jev (TypeSafe)</th><td>83</td><td>2.7 hours</td><td>$13</td><td>labels, API</td></tr>
-<tr class="us"><th scope="row">Unsaid engine</th><td>85</td><td>5 seconds</td><td>$0</td><td>4 runs per job</td></tr>
-<tr><th scope="row"><b>Unsaid + Jev</b></th><td><b>89</b></td><td>2.7 hours</td><td>$13</td><td>labels, API</td></tr></tbody></table>
-<p class="small" style="margin-top:16px;max-width:none">tau2-bench retail and airline, 2,196 runs, held-out tasks, 5 splits. Each method flags its top 10%. ModernBERT and Jev times are scaled from measured throughput (RTX 3050; 12 parallel requests). LLM judge cost: Claude Sonnet, input tokens at list price, no caching or batch. <a href="https://github.com/Sudarsh3301/unsaid/blob/main/phone/results/E18.md">Every row</a>, <a href="https://github.com/Sudarsh3301/unsaid/blob/main/phone/results/E20.md">cost and speed</a>.</p>
+<tr><th scope="row">Unsaid, repeats of 1 model</th><td>85</td><td>5 seconds</td><td>$0</td><td>4 runs per job</td></tr>
+<tr class="us"><th scope="row">Unsaid, 4 models</th><td>92</td><td>5 seconds</td><td>$0</td><td>16 runs per job</td></tr>
+<tr><th scope="row"><b>Unsaid + Jev</b></th><td><b>95</b></td><td>2.7 hours</td><td>$13</td><td>labels, API</td></tr></tbody></table>
+<p class="small" style="margin-top:16px;max-width:none">tau2-bench retail and airline, 2,196 runs, held-out tasks, 5 splits. Each method flags its top 10%. ModernBERT and Jev times are scaled from measured throughput (RTX 3050; 12 parallel requests). LLM judge cost: Claude Sonnet, input tokens at list price, no caching or batch. <a href="https://github.com/Sudarsh3301/unsaid/blob/main/phone/results/E18.md">Every row</a>, <a href="https://github.com/Sudarsh3301/unsaid/blob/main/phone/results/E21.md">the test with 4 models</a>, <a href="https://github.com/Sudarsh3301/unsaid/blob/main/phone/results/E20.md">cost and speed</a>.</p>
 <h3 style="margin-top:56px;font-size:clamp(24px,3vw,34px)">24 wrong legal answers. How many are found?</h3>
 <div class="found" id="found"></div>
 <p class="small" style="margin-top:16px;max-width:none">Sonnet read the full run. Jev got the contract. Unsaid only compared the answers of the 2 versions.</p></section>
-<section><h2>Engine alone, or with Jev</h2><p class="lead">The engine alone reaches 85% precision with no labels, no GPU and no API call. Jev, a small decision model from TypeSafe, reaches 83% alone. Together they reach 89%, because one compares and the other reads.</p></section>
+<section><h2>Engine alone, or with Jev</h2><p class="lead">The engine alone reaches 92% precision with no labels, no GPU and no API call. Jev, a small decision model from TypeSafe, reaches 83% alone. Together they reach 95%, because one compares and the other reads.</p></section>
 <section><h2>It also works outside legal</h2><p class="lead">A phone support agent got an update. Then it asked customers to pay a bill that they never asked about: <b>0 of 456 runs before, 175 after.</b> 55 of those runs passed the official test. Reading the runs with AI exposed this failure, and 1 simple rule counted it.</p>
 <p class="lead">On coding agents, Unsaid names the better of 2 versions in 97% of 336 pairs that differ by 3 points or more, with no answer key.</p><p style="margin-top:30px"><a class="go" href="#top">Back to the story</a></p></section></main>
 <footer class="wrap"><p class="small">Proof of concept. The company and the update are a staged story. The agent, the contracts and all numbers are real recorded runs. We ran the new version 4 times (22, 24, 17 and 25 wrong); the story uses the second pass. Contracts: <a href="https://stanfordnlp.github.io/contract-nli/">ContractNLI</a> (Hitachi America and Stanford, CC BY 4.0). Other runs: <a href="https://github.com/sierra-research/tau2-bench">tau2-bench</a>, <a href="https://github.com/StonyBrookNLP/appworld">AppWorld</a>. <a href="https://github.com/Sudarsh3301/unsaid">Code and every test</a>, MIT.</p></footer>
@@ -149,7 +151,7 @@ $("#again").onclick = play;
 if (window.IntersectionObserver) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); play(); } }, {threshold: .6}).observe(bars);
 
 /* the benchmark */
-$("#w4").innerHTML = [["Picked at random", 33], ["Heuristics", 40], ["ModernBERT", 62], ["Unsaid", 85]].map(([n, v]) => `<div class="${n.startsWith("Unsaid") ? "us" : ""}"><strong>${v}</strong><span class="t">${n}<br><span class="small">${100 - v} false alarms</span></span><div class="waf" role="img" aria-label="${n}: ${v} of 100 alarms are real">${many(100, i => `<i class="${i < v ? "" : "f"}"></i>`)}</div></div>`).join("");
+$("#w4").innerHTML = [["Picked at random", 33], ["Heuristics", 40], ["ModernBERT", 62], ["Unsaid", 92]].map(([n, v]) => `<div class="${n.startsWith("Unsaid") ? "us" : ""}"><strong>${v}</strong><span class="t">${n}<br><span class="small">${100 - v} false alarms</span></span><div class="waf" role="img" aria-label="${n}: ${v} of 100 alarms are real">${many(100, i => `<i class="${i < v ? "" : "f"}"></i>`)}</div></div>`).join("");
 $("#found").innerHTML = [["Few tool calls", 3], ["LLM judge, Claude Sonnet", 8], ["Unsaid, old against new", 13], ["Jev, given the contract", 14], ["Unsaid + Jev", 16]].map(([n, v]) => `<div class="${n.startsWith("Unsaid") ? "us" : ""}"><b>${n}</b><div class="r" role="img" aria-label="${n} finds ${v} of 24">${many(24, i => `<i class="${i < v ? "y" : ""}"></i>`)}</div><strong>${v}</strong></div>`).join("");
 
 /* the engine page */

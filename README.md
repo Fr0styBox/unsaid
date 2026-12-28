@@ -24,11 +24,11 @@ The cheap tool was the obvious suspect. We took it back: still 23 wrong answers,
 
 ![Wrong answers out of 60: before 14, after 24, undo the search tool 23, undo the instructions 16.](docs/cause.png)
 
-## 100 alarms. 85 are real.
+## 100 alarms. 92 are real.
 
-![Of 100 alarms, how many are real failures? Picked at random 33, heuristics 40, ModernBERT 62, Unsaid 85.](docs/benchmark.png)
+![Of 100 alarms, how many are real failures? Picked at random 33, heuristics 40, ModernBERT 62, Unsaid 92.](docs/benchmark.png)
 
-No labels, no GPU, no model call. The engine compares runs of the same job, and scores 50,000 runs in 5 seconds on 1 CPU core.
+No labels, no GPU, no model call. The engine compares each run with 15 others of the same job, 3 by the same model and 12 by 3 other models. It scores 50,000 runs in 5 seconds on 1 CPU core.
 
 | 2,196 public runs of retail and airline agents | Real, of 100 alarms | Time for 50,000 runs | API cost | Needs |
 |---|---|---|---|---|
@@ -36,10 +36,11 @@ No labels, no GPU, no model call. The engine compares runs of the same job, and 
 | TF-IDF + logistic regression | 57 | not timed | $0 | labels |
 | ModernBERT, 149M | 62 | 4.5 hours | $0 | labels, GPU |
 | [Jev](https://typesafe.ai) | 83 | 2.7 hours | $13 | labels, API |
-| **Unsaid engine** | **85** | **5 seconds** | **$0** | 4 runs per job |
-| **Unsaid + Jev** | **89** | 2.7 hours | $13 | labels, API |
+| Unsaid, repeats of 1 model | 85 | 5 seconds | $0 | 4 runs per job |
+| **Unsaid, 4 models** | **92** | **5 seconds** | **$0** | 16 runs per job |
+| **Unsaid + Jev** | **95** | 2.7 hours | $13 | labels, API |
 
-On the legal agent, 24 answers were wrong. An LLM judge (Claude Sonnet) found 8, and Unsaid with Jev found 16. [Method](phone/results/E18.md), [cost and speed](phone/results/E20.md).
+On the legal agent, 24 answers were wrong. An LLM judge (Claude Sonnet) found 8, and Unsaid with Jev found 16. [Method](phone/results/E18.md), [the test with 4 models](phone/results/E21.md), [cost and speed](phone/results/E20.md).
 
 ## Zero data retention
 
@@ -61,6 +62,8 @@ A normal test set needs an expert to write every right answer. This one needs on
 3. **Group.** 13 changed answers become 1 problem, not 13 tickets.
 4. **Undo.** You take back 1 change at a time: the prompt, a tool, the model. Unsaid names the change that did it.
 5. **Learn.** Your team confirms or rejects a flag, and the engine gets better at your product.
+
+Run it on each release, each night, or live 24/7. It is 1 command, so that is only a deployment choice.
 
 A customer complains? Add 1 job of that type. The set grows with your product.
 
@@ -124,11 +127,11 @@ With your own logs:
 python unsaid.py --old old.jsonl --new new.jsonl --undo "prompt=undo_prompt.jsonl" --undo "model=undo_model.jsonl"
 ```
 
-The tool ranks the changed answers with the engine, highest risk first. One line for each tool call: `{"job": "J001", "tool": "find", "args": ["notice"], "out": "..."}`. The line with the tool `answer` holds the final answer as a short label, such as yes, no or a category.
+The tool ranks the changed answers with the engine, highest risk first. Did another model do the same jobs? Add its log with `--also other.jsonl`, and the ranking gets better. One line for each tool call: `{"job": "J001", "tool": "find", "args": ["notice"], "out": "..."}`. The line with the tool `answer` holds the final answer as a short label, such as yes, no or a category.
 
 ## Data and next steps
 
-The demo uses recorded runs: our own small legal agent on 60 public NDAs (we ran the new version 4 times: 22, 24, 17 and 25 wrong, and the story uses the second pass), and public runs of phone support and coding agents. Next: free-text answers, live traffic, and a better answer for the user while he is still in the chat.
+The demo uses recorded runs: our own small legal agent on 60 public NDAs (we ran the new version 4 times: 22, 24, 17 and 25 wrong, and the story uses the second pass), and public runs of phone support and coding agents. Next: free-text answers, and a better answer for the user while he is still in the chat.
 
 Every test: [Jev and Unsaid](phone/results/E18.md), [the engine](phone/results/E17.md), [versions](phone/results/E16.md), [single runs](phone/results/E15.md), [all results](phone/results). Run them yourself: [engine](engine/bench.py), [phone](phone/README.md), [versions](versions/README.md).
 

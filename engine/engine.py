@@ -3,6 +3,7 @@ It never sees a word, a tool name or the product.
 
 A run = (changes, answer, steps, errors). changes = a set of what it changed, as any labels or hashes. Use None as changes if the run is empty or gave up.
   risk(run, others)            day 1, no labels: 0 = safe, 1 = nobody else ended like this
+  risk(run, others, elsewhere) the same, and elsewhere = runs of the same job by other agents. Both groups have 1 vote
   learn(signals, wrong)        after your team confirmed about 200 runs: a small model (needs scikit-learn)
 
 python engine.py               demo: the legal AI after its update"""
@@ -27,8 +28,8 @@ def signals(run, others):
             log(run[2]) - median(log(o[2]) for o in others), log(run[3]) - median(log(o[3]) for o in others),   # steps and errors
             min((items[i] / k for i in mine), default=n / k)]                   # its rarest change
 
-def risk(run, others):
-    x = signals(run, others); return 1 - (x[0] + x[1]) / 2
+def risk(run, others, elsewhere=()):
+    r = 1 - mean((o[0] is not None and o[:2] == run[:2]) + similar(run, o) for o in others) / 2; return (r + risk(run, elsewhere)) / 2 if elsewhere else r
 
 def learn(X, wrong):
     from sklearn.ensemble import HistGradientBoostingClassifier
