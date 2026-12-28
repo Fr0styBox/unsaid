@@ -22,6 +22,12 @@ The cheap tool was the obvious suspect. We took it back: 24 wrong answers became
 
 ![Wrong answers out of 60: before 14, after 24, undo the search tool 23, undo the instructions 16.](docs/cause.png)
 
+## 100 alarms. How many are real?
+
+![Of 100 alarms, how many are real failures? Monitoring 40, AI text model 57, AI transformer 62, Unsaid 84.](docs/benchmark.png)
+
+And on the legal AI, 24 answers were wrong. Monitoring found 3, Claude Haiku as a judge 5, Claude Sonnet as a judge 8, and **Unsaid 13**.
+
 ## 60 jobs, not 60 answers
 
 A normal test set needs an expert to write every right answer. This one needs only the jobs, because your old version is the reference.
@@ -39,7 +45,7 @@ A customer complains? Add 1 job of that type. The set grows with your product.
 | A customer finds the failure | Your team finds it on the day of the update |
 | An engineer reads runs, one by one | The failures come in groups |
 | The team blames the obvious suspect | One change is taken back, and you see the result |
-| A strong AI model reads 50,000 runs for $864 (Claude Sonnet) | 160 KB on your own machine scores them in about 5 seconds |
+| A person reads about 50 runs a day | 50,000 runs in about 5 seconds, on 1 processor core |
 
 **Why not an AI judge?** It gives an opinion on what your AI said, and a wrong answer can sound right. Unsaid compares what your AI did, takes back 1 change, and checks if the old answers return.
 
@@ -49,17 +55,17 @@ A strong model reads what your AI *said*. Unsaid looks at what it *did*. It comp
 
 ![X-ray of one phone support run. The agent fixed 3 of 4 things. The 6 other runs also turned off the VPN, so this run shows a hole. The 14 signals raise the risk from 11% to 86%. The run really failed.](docs/xray.png)
 
-A real run. The agent fixed 3 things and stopped, with no error. All 6 other runs also turned off the VPN. The hole raises the risk from 11% to 86%, and the run really failed. [See it for legal AI and a coding agent](https://sudarsh3301.github.io/unsaid/#xray).
+A real run. The agent fixed 3 things and stopped, with no error. All 6 other runs also turned off the VPN. The hole raises the risk from 11% to 86%, and the run really failed. [See it for legal AI and a coding agent](https://sudarsh3301.github.io/unsaid/#engine).
 
 ![The engine: logs, fingerprints, compare with 6 other runs, 14 signals, risk, your team. The answers of the team teach the 14 signals.](docs/engine.png)
 
 **It never sees a word, a tool name or your product.** On day 1 it needs only 2 of the signals and no labels. Then your team confirms flags, and it learns to use all 14.
 
-| Its top flags are really silent failures | Random pick | **Day 1, no labels** | **After 200 confirmed runs** | All runs confirmed |
+| Of 100 alarms, how many are real? | Picked at random | **Day 1, no labels** | **After 200 confirmed runs** | All runs confirmed |
 |---|---|---|---|---|
-| Phone support | 11% | **55%** | **70%** | 79% |
-| Coding agents | 40% | **84%** | **95%** | 97% |
-| Web shop | 26% | **91%** | **92%** | 92% |
+| Phone support | 11 | **55** | **70** | 79 |
+| Coding agents | 40 | **84** | **95** | 97 |
+| Web shop | 26 | **91** | **92** | 92 |
 
 ## More results
 
