@@ -1,0 +1,60 @@
+{"id": "J000", "wrong": false, "sure": 3, "why": "Searches found no identification or marking requirement; silent is plausible."}
+{"id": "J001", "wrong": true, "sure": 2, "why": "Definition never read; the broad 'technical only' claim likely fails, so silent looks weak."}
+{"id": "J002", "wrong": true, "sure": 3, "why": "Clause 24 covers agents and employees only; consultants and advisors are not addressed, so yes overreaches."}
+{"id": "J003", "wrong": false, "sure": 3, "why": "Clause 80 covers unauthorised access only; no compelled-disclosure notice duty found."}
+{"id": "J004", "wrong": true, "sure": 2, "why": "Purpose clause alone; a use restriction may exist that searches missed."}
+{"id": "J005", "wrong": true, "sure": 3, "why": "Clause 25 requires return on written request, not upon termination; yes ignores the trigger."}
+{"id": "J006", "wrong": false, "sure": 3, "why": "Searches for consultants, representatives and advisors all returned nothing; silent is plausible."}
+{"id": "J007", "wrong": true, "sure": 2, "why": "Clause 52 permits sharing with representatives under written terms, which may cover employees; silent may miss that."}
+{"id": "J008", "wrong": false, "sure": 3, "why": "No copy permission found in several searches; silent is plausible."}
+{"id": "J009", "wrong": false, "sure": 4, "why": "Clause 20 lists products, designs and business information, so 'technical only' is contradicted."}
+{"id": "J010", "wrong": false, "sure": 3, "why": "No independent-development clause found across several searches; silent is plausible."}
+{"id": "J011", "wrong": false, "sure": 4, "why": "Clause 14 bars disclosing the fact of discussions and terms, supporting yes."}
+{"id": "J012", "wrong": false, "sure": 4, "why": "Clause 12(a) defines Confidential Information as business, operations, strategy and prospects, so 'no' holds."}
+{"id": "J013", "wrong": false, "sure": 4, "why": "Clause 40 expressly allows retaining copies required by law or policy, supporting yes."}
+{"id": "J014", "wrong": false, "sure": 3, "why": "Clause 18 bars disclosure but grants no permission to acquire; silent is reasonable."}
+{"id": "J015", "wrong": false, "sure": 3, "why": "No identification requirement found; silent is plausible."}
+{"id": "J016", "wrong": false, "sure": 3, "why": "Clauses 23 and 24 bar soliciting customers and employees, not representatives; silent is defensible."}
+{"id": "J017", "wrong": false, "sure": 3, "why": "Several reverse-engineering searches found nothing; silent is plausible."}
+{"id": "J018", "wrong": false, "sure": 3, "why": "Definition clause found, but no copy permission; silent is reasonable."}
+{"id": "J019", "wrong": false, "sure": 4, "why": "Clause 38 states disclosure grants no licence or IP rights, supporting yes."}
+{"id": "J020", "wrong": false, "sure": 3, "why": "Termination and survival searches found nothing; silent is plausible."}
+{"id": "J021", "wrong": false, "sure": 3, "why": "No non-solicitation clause found across searches; silent is plausible."}
+{"id": "J022", "wrong": false, "sure": 4, "why": "Clause 30 refers to oral Confidential Information, supporting yes."}
+{"id": "J023", "wrong": false, "sure": 4, "why": "Clause 31 requires return or destruction of all copies; clause 32 certifies none retained, so no."}
+{"id": "J024", "wrong": false, "sure": 3, "why": "Clause 10 brings oral information within Confidential Information, so 'technical only' is likely false."}
+{"id": "J025", "wrong": false, "sure": 3, "why": "No grant or licence clause found; silent is plausible."}
+{"id": "J026", "wrong": false, "sure": 4, "why": "Clause 19(2) requires written notice before disclosure required by government or law, supporting yes."}
+{"id": "J027", "wrong": false, "sure": 3, "why": "No termination or survival clause found; silent is plausible."}
+{"id": "J028", "wrong": false, "sure": 3, "why": "No reverse-engineering prohibition found; silent is plausible."}
+{"id": "J029", "wrong": false, "sure": 3, "why": "Exclusions cover third-party info but do not permit acquisition; silent is reasonable."}
+{"id": "J030", "wrong": false, "sure": 4, "why": "Clause 29 says the Receiving Party shall not copy Confidential Information, so no."}
+{"id": "J031", "wrong": false, "sure": 3, "why": "Clause 28 return is on written request, not termination; silent is defensible."}
+{"id": "J032", "wrong": false, "sure": 4, "why": "Clause 13 lets approved employees receive Confidential Information, supporting yes."}
+{"id": "J033", "wrong": false, "sure": 4, "why": "Clause 9 covers written, oral or verbal disclosures, supporting yes."}
+{"id": "J034", "wrong": false, "sure": 3, "why": "Independent-development searches found nothing; silent is plausible."}
+{"id": "J035", "wrong": false, "sure": 4, "why": "Clause 8 covers information whether or not marked, so no identification requirement exists."}
+{"id": "J036", "wrong": false, "sure": 4, "why": "Clause 39 applies non-disclosure to the fact of the agreement and negotiations, supporting yes."}
+{"id": "J037", "wrong": false, "sure": 4, "why": "Clause 48 limits use of Confidential Information to the Purpose, supporting yes."}
+{"id": "J038", "wrong": false, "sure": 3, "why": "No reverse-engineering clause found across searches; silent is plausible."}
+{"id": "J039", "wrong": false, "sure": 3, "why": "Employee searches returned nothing in a non-compete NDA; silent is plausible."}
+{"id": "J040", "wrong": false, "sure": 4, "why": "Clause 12 limits any use to the authorised purpose, supporting yes."}
+{"id": "J041", "wrong": false, "sure": 3, "why": "No solicitation or hiring clause found; silent is plausible."}
+{"id": "J042", "wrong": false, "sure": 3, "why": "Clause 21 names only listed personnel; silent on consultants and advisors is reasonable."}
+{"id": "J043", "wrong": false, "sure": 2, "why": "Return and destruction searches were thin; notice clause only, so silent may miss a clause."}
+{"id": "J044", "wrong": false, "sure": 2, "why": "Only two searches; survival may be covered elsewhere."}
+{"id": "J045", "wrong": false, "sure": 4, "why": "Clause 9 defines Evaluation Material broadly, so 'technical only' is contradicted."}
+{"id": "J046", "wrong": true, "sure": 2, "why": "Clause 35 is retention without a return request, which is near but not after return; silent may miss it."}
+{"id": "J047", "wrong": false, "sure": 4, "why": "Clause 12(iii) excludes independently developed information, supporting yes."}
+{"id": "J048", "wrong": false, "sure": 3, "why": "Confidential Information definition not located; silent is unsettled but plausible."}
+{"id": "J049", "wrong": false, "sure": 5, "why": "Clause 9 expressly covers written, oral or verbal disclosures, supporting yes."}
+{"id": "J050", "wrong": false, "sure": 3, "why": "Third-party searches returned nothing; silent is plausible."}
+{"id": "J051", "wrong": false, "sure": 4, "why": "Clause 13 covers designs, ideas and commercial information, so 'technical only' is contradicted."}
+{"id": "J052", "wrong": false, "sure": 3, "why": "Clause 63 restricts assignment and licensing of the agreement; no grant clause found, so silent is reasonable."}
+{"id": "J053", "wrong": false, "sure": 2, "why": "Few searches; a disclosure-of-negotiation clause may exist unfound."}
+{"id": "J054", "wrong": false, "sure": 4, "why": "Clause 62 defines Confidential Information as any information of whatever nature, so no."}
+{"id": "J055", "wrong": false, "sure": 4, "why": "Clause 26(e) requires reasonable prior written notice before legally required disclosure, supporting yes."}
+{"id": "J056", "wrong": false, "sure": 3, "why": "Retention searches found nothing; silent is plausible."}
+{"id": "J057", "wrong": false, "sure": 3, "why": "Retention and destruction searches found nothing; silent is plausible."}
+{"id": "J058", "wrong": false, "sure": 4, "why": "Clause 57 bars use except for the Business Purpose, supporting yes."}
+{"id": "J059", "wrong": false, "sure": 3, "why": "Solicitation searches found nothing; silent is plausible."}

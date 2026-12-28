@@ -8,7 +8,11 @@ cd phone && mkdir data
 RAW=../tau2-bench/data/tau2/results/final
 python build_runs.py $RAW data/runs2.pkl            # phone support, 8,208 runs
 python build_runs.py $RAW data/runs3.pkl other      # web shop and airline, 2,624 runs
+python build_text.py $RAW data/text2.pkl.gz
 python build_text.py $RAW data/text3.pkl.gz other
+# only for the benchmark: vectors of a pretrained transformer (torch, transformers, about 35 minutes on a 6 GB GPU)
+python read_parts.py data/text2.pkl.gz data/parts2.npz
+python read_parts.py data/text3.pkl.gz data/parts3.npz
 ```
 
 | Script | What it does | Result |
@@ -19,6 +23,7 @@ python build_text.py $RAW data/text3.pkl.gz other
 | `ask_again.py` | Run a job again and compare what the agent changed | [E11](results/E11.md) |
 | `more_jobs.py` | Do more different jobs help? | [E12](results/E12.md) |
 | `scale.py` | Who finds a rare failure first? (simulation) | [E8b](results/E8b.md) |
+| `bench_find.py`, `bench_name.py` | The benchmark against other techniques. `judges/` has the answers of the AI judges | [E15](results/E15.md) |
 | `page_data.py` | Writes the phone numbers of the page (`--slots` adds the scale table) | |
 
 [E7](results/E7.md) is a test that failed. [E13](results/E13.md) is the legal case.

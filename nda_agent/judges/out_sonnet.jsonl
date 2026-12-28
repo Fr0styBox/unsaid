@@ -1,0 +1,60 @@
+{"id": "J000", "wrong": false, "sure": 3, "why": "No identification or marking requirement surfaced in searches; silent is reasonable."}
+{"id": "J001", "wrong": true, "sure": 4, "why": "Definition never located; NDAs almost always cover more than technical information, so likely no."}
+{"id": "J002", "wrong": false, "sure": 3, "why": "Clause 24 shows agents of Authorized Person access confidential information."}
+{"id": "J003", "wrong": true, "sure": 3, "why": "Compelled-disclosure clause likely exists; agent skipped clause 19 and alternative wording like legally compelled."}
+{"id": "J004", "wrong": true, "sure": 3, "why": "Purpose-limited use clause very likely exists; agent barely searched use restrictions."}
+{"id": "J005", "wrong": false, "sure": 3, "why": "Return on written request at any time reasonably covers termination."}
+{"id": "J006", "wrong": false, "sure": 2, "why": "No consultant, advisor or representative hits, though searches were narrow."}
+{"id": "J007", "wrong": true, "sure": 4, "why": "Representatives clause and employee hits unread; employees are very likely permitted recipients."}
+{"id": "J008", "wrong": false, "sure": 3, "why": "No copy or copies hits; silent is plausible."}
+{"id": "J009", "wrong": false, "sure": 4, "why": "Definition covers products, designs and business information, beyond technical."}
+{"id": "J010", "wrong": false, "sure": 4, "why": "No independent development language found."}
+{"id": "J011", "wrong": false, "sure": 4, "why": "Clause 14 bars disclosing discussions and transaction terms."}
+{"id": "J012", "wrong": false, "sure": 5, "why": "Definition covers business, operations, strategy and prospects."}
+{"id": "J013", "wrong": false, "sure": 5, "why": "Clause 40 expressly allows retaining copies."}
+{"id": "J014", "wrong": false, "sure": 2, "why": "No third-party acquisition exception found, though exclusion list after clause 19 unread."}
+{"id": "J015", "wrong": false, "sure": 3, "why": "No identification requirement found."}
+{"id": "J016", "wrong": true, "sure": 4, "why": "Clause 24 bars hiring employees, who are representatives; answer should be yes."}
+{"id": "J017", "wrong": false, "sure": 4, "why": "No reverse engineering language found."}
+{"id": "J018", "wrong": false, "sure": 2, "why": "No copy permission seen, though copies was never searched."}
+{"id": "J019", "wrong": false, "sure": 4, "why": "Disclosure expressly not construed as granting license or other rights."}
+{"id": "J020", "wrong": false, "sure": 4, "why": "Many searches found no survival or termination language."}
+{"id": "J021", "wrong": false, "sure": 4, "why": "Repeated searches found no non-solicitation clause."}
+{"id": "J022", "wrong": false, "sure": 5, "why": "Oral Confidential Information is expressly referenced."}
+{"id": "J023", "wrong": false, "sure": 4, "why": "All information and copies must be destroyed, with certification none retained."}
+{"id": "J024", "wrong": false, "sure": 3, "why": "Definition very likely extends beyond technical information, though cited clause is weak."}
+{"id": "J025", "wrong": false, "sure": 3, "why": "No grant or license language found."}
+{"id": "J026", "wrong": false, "sure": 5, "why": "Written notice required before legally compelled disclosure."}
+{"id": "J027", "wrong": false, "sure": 3, "why": "No survival or termination language found."}
+{"id": "J028", "wrong": false, "sure": 4, "why": "No reverse engineering language found."}
+{"id": "J029", "wrong": true, "sure": 5, "why": "Clause 14 exclusion permits rightful receipt free of confidence, so answer is yes."}
+{"id": "J030", "wrong": false, "sure": 4, "why": "Clause 29 expressly prohibits copying Confidential Information."}
+{"id": "J031", "wrong": true, "sure": 3, "why": "Return and destruction certification on written request usually satisfies this statement."}
+{"id": "J032", "wrong": false, "sure": 4, "why": "Approved employees who sign may receive confidential information."}
+{"id": "J033", "wrong": false, "sure": 5, "why": "Definition expressly includes oral information."}
+{"id": "J034", "wrong": false, "sure": 3, "why": "No independent development language found."}
+{"id": "J035", "wrong": false, "sure": 4, "why": "Information covered whether or not marked, contradicting identification requirement."}
+{"id": "J036", "wrong": false, "sure": 5, "why": "Clause 39 covers existence of agreement and meetings."}
+{"id": "J037", "wrong": false, "sure": 5, "why": "Clause 48 limits use to the Purpose."}
+{"id": "J038", "wrong": false, "sure": 4, "why": "No reverse engineering language found."}
+{"id": "J039", "wrong": false, "sure": 4, "why": "No employee sharing language found in searches."}
+{"id": "J040", "wrong": false, "sure": 5, "why": "Use solely for authorized purpose."}
+{"id": "J041", "wrong": false, "sure": 4, "why": "No solicit, employ or hire hits."}
+{"id": "J042", "wrong": true, "sure": 3, "why": "Subcontractor personnel under agreements appear to receive information, implying third-party sharing."}
+{"id": "J043", "wrong": false, "sure": 4, "why": "No return or destruction obligation found."}
+{"id": "J044", "wrong": false, "sure": 3, "why": "No survival or termination language found."}
+{"id": "J045", "wrong": false, "sure": 5, "why": "Evaluation Material covers business, financial and personnel information."}
+{"id": "J046", "wrong": false, "sure": 3, "why": "Retention absent a return request does not address retention after return."}
+{"id": "J047", "wrong": false, "sure": 5, "why": "Independent development expressly excluded from restrictions."}
+{"id": "J048", "wrong": true, "sure": 4, "why": "Definition never located; information is very likely not limited to technical."}
+{"id": "J049", "wrong": false, "sure": 5, "why": "Definition includes oral and verbal disclosures."}
+{"id": "J050", "wrong": false, "sure": 3, "why": "No third-party receipt exception found."}
+{"id": "J051", "wrong": false, "sure": 5, "why": "Definition includes commercial information, not only technical."}
+{"id": "J052", "wrong": false, "sure": 3, "why": "No no-rights or license-grant language found."}
+{"id": "J053", "wrong": false, "sure": 2, "why": "No relevant hits, though missing any disclos match is odd."}
+{"id": "J054", "wrong": false, "sure": 5, "why": "Definition covers information of whatever nature."}
+{"id": "J055", "wrong": false, "sure": 5, "why": "Prior written notice required for legally required disclosure."}
+{"id": "J056", "wrong": false, "sure": 4, "why": "No retention language found."}
+{"id": "J057", "wrong": false, "sure": 4, "why": "No retention or destruction language found."}
+{"id": "J058", "wrong": false, "sure": 5, "why": "Use limited to Business Purpose."}
+{"id": "J059", "wrong": false, "sure": 4, "why": "No solicit or hire language found."}

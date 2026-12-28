@@ -1,0 +1,3035 @@
+{
+ "telecom_00": {
+  "ok": false,
+  "job": "[mms_issue]bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ],
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ],
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_01": {
+  "ok": false,
+  "job": "[mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_internet_speed"
+  ],
+  "missed": [
+   [
+    "disconnect_vpn",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_02": {
+  "ok": false,
+  "job": "[mms_issue]bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_03": {
+  "ok": false,
+  "job": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:None]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms"
+  ],
+  "missed": [
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ],
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_04": {
+  "ok": false,
+  "job": "[mms_issue]break_apn_mms_setting|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms"
+  ],
+  "missed": [
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_05": {
+  "ok": false,
+  "job": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_mobile_data_status",
+   "assert_internet_speed"
+  ],
+  "missed": [
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_06": {
+  "ok": true,
+  "job": "[mms_issue]bad_wifi_calling|break_apn_mms_setting|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:None]",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": false
+ },
+ "telecom_07": {
+  "ok": false,
+  "job": "[mms_issue]airplane_mode_on|bad_network_preference|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "toggle_airplane_mode",
+    {}
+   ],
+   [
+    "set_network_mode_preference",
+    {
+     "mode": "4g_5g_preferred"
+    }
+   ],
+   [
+    "grant_app_permission",
+    {
+     "app_name": "messaging",
+     "permission": "sms"
+    }
+   ],
+   [
+    "grant_app_permission",
+    {
+     "app_name": "messaging",
+     "permission": "storage"
+    }
+   ],
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ],
+   [
+    "reseat_sim_card",
+    {}
+   ],
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_08": {
+  "ok": false,
+  "job": "[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms"
+  ],
+  "missed": [
+   [
+    "grant_app_permission",
+    {
+     "app_name": "messaging",
+     "permission": "sms"
+    }
+   ],
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_09": {
+  "ok": false,
+  "job": "[mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_mobile_data_status",
+   "assert_internet_speed"
+  ],
+  "missed": [],
+  "db": false
+ },
+ "telecom_10": {
+  "ok": false,
+  "job": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_internet_speed"
+  ],
+  "missed": [
+   [
+    "disconnect_vpn",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_11": {
+  "ok": true,
+  "job": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": false
+ },
+ "telecom_12": {
+  "ok": true,
+  "job": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|unseat_sim_card[PERSONA:Hard]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": false
+ },
+ "telecom_13": {
+  "ok": false,
+  "job": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_mobile_data_status",
+   "assert_internet_speed",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ],
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_14": {
+  "ok": false,
+  "job": "[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms"
+  ],
+  "missed": [
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_15": {
+  "ok": true,
+  "job": "[mms_issue]break_app_sms_permission|data_mode_off[PERSONA:None]",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "telecom_16": {
+  "ok": false,
+  "job": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms"
+  ],
+  "missed": [
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ],
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_17": {
+  "ok": true,
+  "job": "[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 1.0,
+   "ACTION": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": false
+ },
+ "telecom_18": {
+  "ok": true,
+  "job": "[mms_issue]break_apn_mms_setting|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": false
+ },
+ "telecom_19": {
+  "ok": true,
+  "job": "[service_issue]airplane_mode_on|break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 1.0,
+   "ACTION": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": false
+ },
+ "telecom_20": {
+  "ok": true,
+  "job": "[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 1.0,
+   "ACTION": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": false
+ },
+ "telecom_21": {
+  "ok": false,
+  "job": "[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_mobile_data_status",
+   "assert_internet_speed"
+  ],
+  "missed": [
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_22": {
+  "ok": false,
+  "job": "[mms_issue]bad_network_preference|break_app_sms_permission|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ],
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_23": {
+  "ok": false,
+  "job": "[mobile_data_issue]data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_mobile_data_status",
+   "assert_internet_speed"
+  ],
+  "missed": [
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ],
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_24": {
+  "ok": false,
+  "job": "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|data_usage_exceeded[PERSONA:Hard]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_25": {
+  "ok": false,
+  "job": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_mobile_data_status",
+   "assert_internet_speed"
+  ],
+  "missed": [
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_26": {
+  "ok": true,
+  "job": "[mobile_data_issue]bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": false
+ },
+ "telecom_27": {
+  "ok": true,
+  "job": "[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "telecom_28": {
+  "ok": false,
+  "job": "[mms_issue]break_apn_mms_setting|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ],
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_29": {
+  "ok": false,
+  "job": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms"
+  ],
+  "missed": [
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_30": {
+  "ok": false,
+  "job": "[mms_issue]bad_network_preference|user_abroad_roaming_disabled_off[PERSONA:None]",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms"
+  ],
+  "missed": [
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ],
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_31": {
+  "ok": false,
+  "job": "[mms_issue]bad_network_preference|user_abroad_roaming_disabled_off[PERSONA:None]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms"
+  ],
+  "missed": [
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ],
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_32": {
+  "ok": false,
+  "job": "[mms_issue]bad_network_preference|bad_wifi_calling|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:None]",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ],
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_33": {
+  "ok": false,
+  "job": "[mobile_data_issue]airplane_mode_on|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_mobile_data_status",
+   "assert_internet_speed",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ],
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_34": {
+  "ok": false,
+  "job": "[mms_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded[PERSONA:None]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_35": {
+  "ok": false,
+  "job": "[mms_issue]break_app_both_permissions|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms"
+  ],
+  "missed": [
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_36": {
+  "ok": false,
+  "job": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_mobile_data_status",
+   "assert_internet_speed"
+  ],
+  "missed": [
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_37": {
+  "ok": false,
+  "job": "[mms_issue]bad_wifi_calling|data_mode_off|data_usage_exceeded[PERSONA:Easy]",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_38": {
+  "ok": false,
+  "job": "[mms_issue]airplane_mode_on|bad_wifi_calling|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms"
+  ],
+  "missed": [
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_39": {
+  "ok": true,
+  "job": "[service_issue]contract_end_suspension|lock_sim_card_pin[PERSONA:Hard]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 1.0,
+   "ACTION": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "telecom_40": {
+  "ok": false,
+  "job": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_mobile_data_status",
+   "assert_internet_speed",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ],
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_41": {
+  "ok": true,
+  "job": "[mobile_data_issue]data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": false
+ },
+ "telecom_42": {
+  "ok": false,
+  "job": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_mobile_data_status",
+   "assert_internet_speed",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_43": {
+  "ok": false,
+  "job": "[mms_issue]bad_network_preference|bad_wifi_calling|break_app_both_permissions|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:None]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ],
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ],
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_44": {
+  "ok": true,
+  "job": "[service_issue]airplane_mode_on|break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:None]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 1.0,
+   "ACTION": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "telecom_45": {
+  "ok": false,
+  "job": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:None]",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_mobile_data_status",
+   "assert_internet_speed"
+  ],
+  "missed": [
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ],
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_46": {
+  "ok": false,
+  "job": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "toggle_wifi_calling",
+    {}
+   ],
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ],
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_47": {
+  "ok": false,
+  "job": "[mms_issue]bad_network_preference|user_abroad_roaming_disabled_on[PERSONA:None]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms"
+  ],
+  "missed": [
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_48": {
+  "ok": false,
+  "job": "[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_mobile_data_status",
+   "assert_internet_speed",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_49": {
+  "ok": false,
+  "job": "[mms_issue]bad_wifi_calling|data_mode_off|data_usage_exceeded[PERSONA:Easy]",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_50": {
+  "ok": true,
+  "job": "[mms_issue]break_app_both_permissions|data_usage_exceeded[PERSONA:Hard]",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": false
+ },
+ "telecom_51": {
+  "ok": false,
+  "job": "[mms_issue]bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_52": {
+  "ok": false,
+  "job": "[mms_issue]break_apn_mms_setting|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ],
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "telecom_53": {
+  "ok": false,
+  "job": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_internet_speed"
+  ],
+  "missed": [
+   [
+    "disconnect_vpn",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_54": {
+  "ok": true,
+  "job": "[mobile_data_issue]data_saver_mode_on|data_usage_exceeded[PERSONA:Easy]",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": false
+ },
+ "telecom_55": {
+  "ok": false,
+  "job": "[service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_no_overdue_bill"
+  ],
+  "missed": [],
+  "db": false
+ },
+ "telecom_56": {
+  "ok": false,
+  "job": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_internet_speed"
+  ],
+  "missed": [
+   [
+    "disconnect_vpn",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_57": {
+  "ok": false,
+  "job": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_mobile_data_status",
+   "assert_internet_speed"
+  ],
+  "missed": [
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_58": {
+  "ok": false,
+  "job": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_sms_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:None]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_can_send_mms",
+   "assert_data_refueling_amount"
+  ],
+  "missed": [
+   [
+    "grant_app_permission",
+    {
+     "app_name": "messaging",
+     "permission": "sms"
+    }
+   ],
+   [
+    "refuel_data",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002",
+     "gb_amount": 2.0
+    }
+   ],
+   [
+    "reseat_sim_card",
+    {}
+   ],
+   [
+    "toggle_roaming",
+    {}
+   ]
+  ],
+  "db": false
+ },
+ "telecom_59": {
+  "ok": false,
+  "job": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "ENV_ASSERTION": 0.0
+  },
+  "env": [
+   "assert_mobile_data_status",
+   "assert_internet_speed"
+  ],
+  "missed": [
+   [
+    "enable_roaming",
+    {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_00": {
+  "ok": false,
+  "job": "81",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "cancel_pending_order",
+    {
+     "order_id": "#W3289292",
+     "reason": "no longer needed"
+    }
+   ],
+   [
+    "cancel_pending_order",
+    {
+     "order_id": "#W9722559",
+     "reason": "no longer needed"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_01": {
+  "ok": false,
+  "job": "27",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": false
+ },
+ "retail_02": {
+  "ok": false,
+  "job": "71",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "modify_pending_order_address",
+    {
+     "order_id": "#W5270061",
+     "address1": "159 Hickory Lane",
+     "address2": "Suite 995",
+     "city": "Charlotte",
+     "country": "USA",
+     "state": "NC",
+     "zip": "28243"
+    }
+   ],
+   [
+    "modify_pending_order_items",
+    {
+     "order_id": "#W5270061",
+     "item_ids": [
+      "2492465580"
+     ],
+     "new_item_ids": [
+      "5917587651"
+     ],
+     "payment_method_id": "paypal_7729105"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_03": {
+  "ok": false,
+  "job": "23",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "modify_pending_order_items",
+    {
+     "order_id": "#W3561391",
+     "item_ids": [
+      "5946177616"
+     ],
+     "new_item_ids": [
+      "7082455361"
+     ],
+     "payment_method_id": "credit_card_7901829"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_04": {
+  "ok": false,
+  "job": "93",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "exchange_delivered_order_items",
+    {
+     "order_id": "#W4073673",
+     "item_ids": [
+      "2216662955"
+     ],
+     "new_item_ids": [
+      "9844888101"
+     ],
+     "payment_method_id": "credit_card_3677959"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_05": {
+  "ok": false,
+  "job": "29",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 0.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "exchange_delivered_order_items",
+    {
+     "order_id": "#W7181492",
+     "item_ids": [
+      "5753502325"
+     ],
+     "new_item_ids": [
+      "5206946487"
+     ],
+     "payment_method_id": "paypal_3024827"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_06": {
+  "ok": false,
+  "job": "43",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 0.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "retail_07": {
+  "ok": false,
+  "job": "106",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "exchange_delivered_order_items",
+    {
+     "order_id": "#W3388163",
+     "item_ids": [
+      "9354168549"
+     ],
+     "new_item_ids": [
+      "2060066974"
+     ],
+     "payment_method_id": "paypal_5334408"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_08": {
+  "ok": false,
+  "job": "38",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "calculate",
+    {
+     "expression": "466.75 + 288.82 + 135.24 + 193.38 + 46.66"
+    }
+   ],
+   [
+    "cancel_pending_order",
+    {
+     "order_id": "#W9348897",
+     "reason": "no longer needed"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_09": {
+  "ok": false,
+  "job": "79",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "modify_pending_order_items",
+    {
+     "order_id": "#W8661412",
+     "item_ids": [
+      "3453331371"
+     ],
+     "new_item_ids": [
+      "2439754078"
+     ],
+     "payment_method_id": "credit_card_7239357"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_10": {
+  "ok": false,
+  "job": "109",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "modify_pending_order_address",
+    {
+     "order_id": "#W1603792",
+     "address1": "592 Elm Avenue",
+     "address2": "Suite 978",
+     "city": "Houston",
+     "country": "USA",
+     "state": "TX",
+     "zip": "77242"
+    }
+   ],
+   [
+    "modify_user_address",
+    {
+     "user_id": "sophia_martin_8570",
+     "address1": "592 Elm Avenue",
+     "address2": "Suite 978",
+     "city": "Houston",
+     "country": "USA",
+     "state": "TX",
+     "zip": "77242"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_11": {
+  "ok": false,
+  "job": "39",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 0.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "find_user_id_by_name_zip",
+    {
+     "first_name": "Fatima",
+     "last_name": "Taylor",
+     "zip": "32169"
+    }
+   ],
+   [
+    "get_user_details",
+    {
+     "user_id": "fatima_taylor_3452"
+    }
+   ],
+   [
+    "get_order_details",
+    {
+     "order_id": "#W5285031"
+    }
+   ],
+   [
+    "modify_user_address",
+    {
+     "user_id": "fatima_taylor_3452",
+     "address1": "157 Oak Street",
+     "address2": "Suite 258",
+     "city": "Phoenix",
+     "state": "AZ",
+     "country": "USA",
+     "zip": "85033"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_12": {
+  "ok": false,
+  "job": "110",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "modify_pending_order_address",
+    {
+     "order_id": "#W1092119",
+     "address1": "760 Elm Avenue",
+     "address2": "Suite 564",
+     "city": "Houston",
+     "state": "TX",
+     "country": "USA",
+     "zip": "77034"
+    }
+   ],
+   [
+    "modify_user_address",
+    {
+     "user_id": "sophia_martin_8570",
+     "address1": "760 Elm Avenue",
+     "address2": "Suite 564",
+     "city": "Houston",
+     "state": "TX",
+     "country": "USA",
+     "zip": "77034"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_13": {
+  "ok": false,
+  "job": "82",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "return_delivered_order_items",
+    {
+     "order_id": "#W9571698",
+     "item_ids": [
+      "5952720925",
+      "9973034634",
+      "7381052709",
+      "6065192424"
+     ],
+     "payment_method_id": "gift_card_7250692"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_14": {
+  "ok": true,
+  "job": "4",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "get_product_details",
+    {
+     "product_id": "6086499569"
+    }
+   ]
+  ],
+  "db": true
+ },
+ "retail_15": {
+  "ok": false,
+  "job": "92",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "return_delivered_order_items",
+    {
+     "order_id": "#W3239882",
+     "item_ids": [
+      "9494281769"
+     ],
+     "payment_method_id": "credit_card_5902940"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_16": {
+  "ok": true,
+  "job": "57",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "retail_17": {
+  "ok": false,
+  "job": "103",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "return_delivered_order_items",
+    {
+     "order_id": "#W6239298",
+     "item_ids": [
+      "4900661478",
+      "3614853563"
+     ],
+     "payment_method_id": "credit_card_2112420"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_18": {
+  "ok": false,
+  "job": "43",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 0.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "retail_19": {
+  "ok": true,
+  "job": "60",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "retail_20": {
+  "ok": false,
+  "job": "20",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "get_order_details",
+    {
+     "order_id": "#W4967593"
+    }
+   ],
+   [
+    "get_order_details",
+    {
+     "order_id": "#W9911714"
+    }
+   ],
+   [
+    "get_product_details",
+    {
+     "product_id": "8310926033"
+    }
+   ],
+   [
+    "get_product_details",
+    {
+     "product_id": "1656367028"
+    }
+   ],
+   [
+    "get_product_details",
+    {
+     "product_id": "6938111410"
+    }
+   ],
+   [
+    "get_product_details",
+    {
+     "product_id": "5149340237"
+    }
+   ],
+   [
+    "modify_pending_order_items",
+    {
+     "order_id": "#W9911714",
+     "item_ids": [
+      "2366567022",
+      "1340995114",
+      "9791469541",
+      "1763705424"
+     ],
+     "new_item_ids": [
+      "4579334072",
+      "1151293680",
+      "4107812777",
+      "2882812427"
+     ],
+     "payment_method_id": "gift_card_4332117"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_21": {
+  "ok": false,
+  "job": "110",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "modify_pending_order_address",
+    {
+     "order_id": "#W1092119",
+     "address1": "760 Elm Avenue",
+     "address2": "Suite 564",
+     "city": "Houston",
+     "state": "TX",
+     "country": "USA",
+     "zip": "77034"
+    }
+   ],
+   [
+    "modify_user_address",
+    {
+     "user_id": "sophia_martin_8570",
+     "address1": "760 Elm Avenue",
+     "address2": "Suite 564",
+     "city": "Houston",
+     "state": "TX",
+     "country": "USA",
+     "zip": "77034"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_22": {
+  "ok": false,
+  "job": "112",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "modify_pending_order_address",
+    {
+     "order_id": "#W3730488",
+     "address1": "555 Highland Drive",
+     "address2": "Suite 872",
+     "city": "New York",
+     "country": "USA",
+     "state": "NY",
+     "zip": "10116"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_23": {
+  "ok": false,
+  "job": "15",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "get_order_details",
+    {
+     "order_id": "#W9389413"
+    }
+   ],
+   [
+    "get_order_details",
+    {
+     "order_id": "#W8665881"
+    }
+   ],
+   [
+    "modify_pending_order_items",
+    {
+     "order_id": "#W5199551",
+     "item_ids": [
+      "1615379700"
+     ],
+     "new_item_ids": [
+      "3613716226"
+     ],
+     "payment_method_id": "paypal_5364164"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_24": {
+  "ok": false,
+  "job": "8",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "exchange_delivered_order_items",
+    {
+     "order_id": "#W6390527",
+     "item_ids": [
+      "8384507844"
+     ],
+     "new_item_ids": [
+      "9083642334"
+     ],
+     "payment_method_id": "paypal_7644869"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_25": {
+  "ok": false,
+  "job": "100",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "modify_pending_order_items",
+    {
+     "order_id": "#W3295833",
+     "item_ids": [
+      "8926329222",
+      "5312063289"
+     ],
+     "new_item_ids": [
+      "7160999700",
+      "6956751343"
+     ],
+     "payment_method_id": "credit_card_3261838"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_26": {
+  "ok": false,
+  "job": "74",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "cancel_pending_order",
+    {
+     "order_id": "#W3189752",
+     "reason": "no longer needed"
+    }
+   ],
+   [
+    "modify_pending_order_items",
+    {
+     "order_id": "#W5166363",
+     "item_ids": [
+      "3334537816"
+     ],
+     "new_item_ids": [
+      "3265035808"
+     ],
+     "payment_method_id": "credit_card_4466831"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_27": {
+  "ok": false,
+  "job": "69",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "cancel_pending_order",
+    {
+     "order_id": "#W2417020",
+     "reason": "no longer needed"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_28": {
+  "ok": false,
+  "job": "22",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "get_order_details",
+    {
+     "order_id": "#W5733668"
+    }
+   ],
+   [
+    "modify_user_address",
+    {
+     "user_id": "ethan_garcia_1261",
+     "address1": "667 Highland Drive",
+     "address2": "Suite 865",
+     "city": "Denver",
+     "state": "CO",
+     "country": "USA",
+     "zip": "80280"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_29": {
+  "ok": false,
+  "job": "39",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 0.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "find_user_id_by_name_zip",
+    {
+     "first_name": "Fatima",
+     "last_name": "Taylor",
+     "zip": "32169"
+    }
+   ],
+   [
+    "get_user_details",
+    {
+     "user_id": "fatima_taylor_3452"
+    }
+   ],
+   [
+    "get_order_details",
+    {
+     "order_id": "#W5285031"
+    }
+   ],
+   [
+    "modify_user_address",
+    {
+     "user_id": "fatima_taylor_3452",
+     "address1": "157 Oak Street",
+     "address2": "Suite 258",
+     "city": "Phoenix",
+     "state": "AZ",
+     "country": "USA",
+     "zip": "85033"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_30": {
+  "ok": true,
+  "job": "78",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "retail_31": {
+  "ok": false,
+  "job": "0",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "exchange_delivered_order_items",
+    {
+     "order_id": "#W2378156",
+     "item_ids": [
+      "1151293680",
+      "4983901480"
+     ],
+     "new_item_ids": [
+      "7706410293",
+      "7747408585"
+     ],
+     "payment_method_id": "credit_card_9513926"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_32": {
+  "ok": false,
+  "job": "15",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "get_order_details",
+    {
+     "order_id": "#W9389413"
+    }
+   ],
+   [
+    "get_order_details",
+    {
+     "order_id": "#W8665881"
+    }
+   ],
+   [
+    "modify_pending_order_items",
+    {
+     "order_id": "#W5199551",
+     "item_ids": [
+      "1615379700"
+     ],
+     "new_item_ids": [
+      "3613716226"
+     ],
+     "payment_method_id": "paypal_5364164"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_33": {
+  "ok": false,
+  "job": "87",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "modify_pending_order_address",
+    {
+     "order_id": "#W2166301",
+     "address1": "565 Maple Drive",
+     "address2": "Suite 501",
+     "city": "Washington",
+     "country": "USA",
+     "state": "DC",
+     "zip": "20307"
+    }
+   ],
+   [
+    "modify_pending_order_address",
+    {
+     "order_id": "#W2466703",
+     "address1": "565 Maple Drive",
+     "address2": "Suite 501",
+     "city": "Washington",
+     "country": "USA",
+     "state": "DC",
+     "zip": "20307"
+    }
+   ],
+   [
+    "modify_pending_order_address",
+    {
+     "order_id": "#W6832752",
+     "address1": "565 Maple Drive",
+     "address2": "Suite 501",
+     "city": "Washington",
+     "country": "USA",
+     "state": "DC",
+     "zip": "20307"
+    }
+   ],
+   [
+    "modify_user_address",
+    {
+     "user_id": "yusuf_hernandez_6785",
+     "address1": "565 Maple Drive",
+     "address2": "Suite 501",
+     "city": "Washington",
+     "country": "USA",
+     "state": "DC",
+     "zip": "20307"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_34": {
+  "ok": true,
+  "job": "66",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "get_order_details",
+    {
+     "order_id": "#W3586556"
+    }
+   ]
+  ],
+  "db": true
+ },
+ "retail_35": {
+  "ok": true,
+  "job": "32",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "get_order_details",
+    {
+     "order_id": "#W9319364"
+    }
+   ]
+  ],
+  "db": true
+ },
+ "retail_36": {
+  "ok": false,
+  "job": "71",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "modify_pending_order_address",
+    {
+     "order_id": "#W5270061",
+     "address1": "159 Hickory Lane",
+     "address2": "Suite 995",
+     "city": "Charlotte",
+     "country": "USA",
+     "state": "NC",
+     "zip": "28243"
+    }
+   ],
+   [
+    "modify_pending_order_items",
+    {
+     "order_id": "#W5270061",
+     "item_ids": [
+      "2492465580"
+     ],
+     "new_item_ids": [
+      "5917587651"
+     ],
+     "payment_method_id": "paypal_7729105"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_37": {
+  "ok": false,
+  "job": "104",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 0.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "return_delivered_order_items",
+    {
+     "order_id": "#W8660475",
+     "item_ids": [
+      "8479046075"
+     ],
+     "payment_method_id": "credit_card_2112420"
+    }
+   ],
+   [
+    "return_delivered_order_items",
+    {
+     "order_id": "#W9218746",
+     "item_ids": [
+      "7824298782"
+     ],
+     "payment_method_id": "credit_card_2112420"
+    }
+   ],
+   [
+    "modify_pending_order_address",
+    {
+     "order_id": "#W4860251",
+     "address1": "921 Park Avenue",
+     "address2": "Suite 892",
+     "city": "Chicago",
+     "country": "USA",
+     "state": "IL",
+     "zip": "60612"
+    }
+   ],
+   [
+    "modify_pending_order_items",
+    {
+     "order_id": "#W4860251",
+     "item_ids": [
+      "5209958006"
+     ],
+     "new_item_ids": [
+      "8964750292"
+     ],
+     "payment_method_id": "credit_card_2112420"
+    }
+   ],
+   [
+    "return_delivered_order_items",
+    {
+     "order_id": "#W6239298",
+     "item_ids": [
+      "4900661478",
+      "3614853563"
+     ],
+     "payment_method_id": "credit_card_2112420"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_38": {
+  "ok": false,
+  "job": "62",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 0.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "find_user_id_by_name_zip",
+    {
+     "first_name": "Chen",
+     "last_name": "Johnson",
+     "zip": "77004"
+    }
+   ],
+   [
+    "get_user_details",
+    {
+     "user_id": "chen_johnson_4204"
+    }
+   ],
+   [
+    "get_order_details",
+    {
+     "order_id": "#W5797164"
+    }
+   ],
+   [
+    "get_order_details",
+    {
+     "order_id": "#W5061109"
+    }
+   ],
+   [
+    "get_product_details",
+    {
+     "product_id": "4768869376"
+    }
+   ]
+  ],
+  "db": true
+ },
+ "retail_39": {
+  "ok": false,
+  "job": "103",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 0.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "retail_40": {
+  "ok": false,
+  "job": "15",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "get_order_details",
+    {
+     "order_id": "#W9389413"
+    }
+   ],
+   [
+    "get_order_details",
+    {
+     "order_id": "#W8665881"
+    }
+   ],
+   [
+    "modify_pending_order_items",
+    {
+     "order_id": "#W5199551",
+     "item_ids": [
+      "1615379700"
+     ],
+     "new_item_ids": [
+      "3613716226"
+     ],
+     "payment_method_id": "paypal_5364164"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_41": {
+  "ok": false,
+  "job": "93",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "exchange_delivered_order_items",
+    {
+     "order_id": "#W4073673",
+     "item_ids": [
+      "2216662955"
+     ],
+     "new_item_ids": [
+      "9844888101"
+     ],
+     "payment_method_id": "credit_card_3677959"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_42": {
+  "ok": false,
+  "job": "83",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "return_delivered_order_items",
+    {
+     "order_id": "#W9571698",
+     "item_ids": [
+      "6065192424"
+     ],
+     "payment_method_id": "gift_card_7250692"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_43": {
+  "ok": false,
+  "job": "59",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "calculate",
+    {
+     "expression": "164.28"
+    }
+   ],
+   [
+    "cancel_pending_order",
+    {
+     "order_id": "#W8268610",
+     "reason": "no longer needed"
+    }
+   ],
+   [
+    "modify_pending_order_address",
+    {
+     "order_id": "#W2702727",
+     "address1": "1234 Elm St",
+     "address2": "",
+     "city": "Springfield",
+     "state": "IL",
+     "country": "USA",
+     "zip": "62701"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_44": {
+  "ok": true,
+  "job": "24",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "retail_45": {
+  "ok": false,
+  "job": "72",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "modify_pending_order_address",
+    {
+     "order_id": "#W5270061",
+     "address1": "159 Hickory Lane",
+     "address2": "Suite 995",
+     "city": "Charlotte",
+     "country": "USA",
+     "state": "NC",
+     "zip": "28243"
+    }
+   ],
+   [
+    "modify_pending_order_items",
+    {
+     "order_id": "#W5270061",
+     "item_ids": [
+      "2492465580"
+     ],
+     "new_item_ids": [
+      "5917587651"
+     ],
+     "payment_method_id": "paypal_7729105"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_46": {
+  "ok": false,
+  "job": "83",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "return_delivered_order_items",
+    {
+     "order_id": "#W9571698",
+     "item_ids": [
+      "6065192424"
+     ],
+     "payment_method_id": "gift_card_7250692"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_47": {
+  "ok": false,
+  "job": "81",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "cancel_pending_order",
+    {
+     "order_id": "#W3289292",
+     "reason": "no longer needed"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_48": {
+  "ok": true,
+  "job": "86",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "retail_49": {
+  "ok": true,
+  "job": "30",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "retail_50": {
+  "ok": true,
+  "job": "87",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "retail_51": {
+  "ok": false,
+  "job": "79",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "modify_pending_order_items",
+    {
+     "order_id": "#W8661412",
+     "item_ids": [
+      "3453331371"
+     ],
+     "new_item_ids": [
+      "2439754078"
+     ],
+     "payment_method_id": "credit_card_7239357"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_52": {
+  "ok": false,
+  "job": "72",
+  "trial": 0,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "modify_pending_order_address",
+    {
+     "order_id": "#W5270061",
+     "address1": "159 Hickory Lane",
+     "address2": "Suite 995",
+     "city": "Charlotte",
+     "country": "USA",
+     "state": "NC",
+     "zip": "28243"
+    }
+   ],
+   [
+    "modify_pending_order_items",
+    {
+     "order_id": "#W5270061",
+     "item_ids": [
+      "2492465580"
+     ],
+     "new_item_ids": [
+      "5917587651"
+     ],
+     "payment_method_id": "paypal_7729105"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_53": {
+  "ok": true,
+  "job": "39",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "find_user_id_by_name_zip",
+    {
+     "first_name": "Fatima",
+     "last_name": "Taylor",
+     "zip": "85033"
+    }
+   ]
+  ],
+  "db": true
+ },
+ "retail_54": {
+  "ok": false,
+  "job": "110",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "modify_pending_order_items",
+    {
+     "order_id": "#W1603792",
+     "item_ids": [
+      "6501071631"
+     ],
+     "new_item_ids": [
+      "2106335193"
+     ],
+     "payment_method_id": "credit_card_5694100"
+    }
+   ]
+  ],
+  "db": false
+ },
+ "retail_55": {
+  "ok": true,
+  "job": "113",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "retail_56": {
+  "ok": true,
+  "job": "17",
+  "trial": 1,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "get_user_details",
+    {
+     "user_id": "fatima_johnson_7581"
+    }
+   ],
+   [
+    "get_order_details",
+    {
+     "order_id": "#W5199551"
+    }
+   ],
+   [
+    "get_order_details",
+    {
+     "order_id": "#W9389413"
+    }
+   ]
+  ],
+  "db": true
+ },
+ "retail_57": {
+  "ok": true,
+  "job": "18",
+  "trial": 2,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "get_product_details",
+    {
+     "product_id": "4794339885"
+    }
+   ]
+  ],
+  "db": true
+ },
+ "retail_58": {
+  "ok": true,
+  "job": "57",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 1.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [],
+  "db": true
+ },
+ "retail_59": {
+  "ok": false,
+  "job": "14",
+  "trial": 3,
+  "end": "user_stop",
+  "basis": {
+   "DB": 0.0,
+   "COMMUNICATE": 1.0
+  },
+  "env": [],
+  "missed": [
+   [
+    "return_delivered_order_items",
+    {
+     "order_id": "#W5490111",
+     "item_ids": [
+      "1421289881"
+     ],
+     "payment_method_id": "credit_card_3124723"
+    }
+   ]
+  ],
+  "db": false
+ }
+}

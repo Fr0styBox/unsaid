@@ -47,6 +47,23 @@ A log has 1 line for each tool call: `{"job": "J001", "tool": "find", "args": ["
 
 **A phone support agent** (public tau2-bench runs). After an update, the agent asked customers to pay a bill that they did not ask about: 0 of 456 runs before, 175 after. 55 of those runs passed the official test.
 
+## Benchmark
+
+The same runs for every method, on jobs that the trained models never saw.
+
+| Task | Monitoring or simple rule | Pretrained transformer | Claude Sonnet as judge | **Unsaid** |
+|---|---|---|---|---|
+| Legal AI: wrong answers caught, of 24 | 3 | | 8 | **13** |
+| Shop and airline: right flags in the top 10% | 40% | 62% | | **86%** |
+| Phone: names the missed problem first, 2,214 failed runs | 58% | 80% | | **84%** |
+| The same, on the 43 runs that Sonnet read | 77% | 81% | **88%** | 84% |
+
+- Unsaid compares: with the old version (legal) or with 3 more runs of the job (shop and airline). That costs more agent runs.
+- The model that names the problem is about 2 MB and reads about 1,500 traces a second on 1 processor core. Its labels are free: the steps that passing runs took and the failed run did not.
+- A larger pretrained model did not make our system better.
+
+All rows are in [E15](phone/results/E15.md).
+
 ## How it works
 
 1. **Read** every trace of the test jobs, on both versions.
