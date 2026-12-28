@@ -6,7 +6,7 @@
 
 Unsaid is the 24/7 QA department for companies that ship AI products. After every update, it shows what broke and which change did it.
 
-**[Open the live demo](https://sudarsh3301.github.io/unsaid/)**
+**[Watch a night with Unsaid](https://sudarsh3301.github.io/unsaid/night.html)**: a live control room. **[Read the story](https://sudarsh3301.github.io/unsaid/)**: 1 broken update, from alarm to cause.
 
 `RUN → COMPARE → GROUP → UNDO → LEARN`
 
@@ -63,7 +63,13 @@ A normal test set needs an expert to write every right answer. This one needs on
 4. **Undo.** You take back 1 change at a time: the prompt, a tool, the model. Unsaid names the change that did it.
 5. **Learn.** Your team confirms or rejects a flag, and the engine gets better at your product.
 
-Run it on each release, each night, or live 24/7. It is 1 command, so that is only a deployment choice.
+**Then it stays on, 24/7.** Watch mode reviews each run in the moment that it finishes, and raises an alarm when 3 jobs break in the same way:
+
+```bash
+python unsaid.py --old old.jsonl --watch live.jsonl
+```
+
+[![A night with Unsaid: 3 AI products on a time line, an inbox, and the cause of the alarm](docs/night.png)](https://sudarsh3301.github.io/unsaid/night.html)
 
 A customer complains? Add 1 job of that type. The set grows with your product.
 

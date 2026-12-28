@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A night with Unsaid: every AI run reviewed, 24/7</title>
+<meta property="og:title" content="A night with Unsaid"><meta property="og:image" content="https://sudarsh3301.github.io/unsaid/night.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A live control room that reviews every run of your AI products as it finishes. Replay of recorded agent runs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--ground:#f1f3fb;--tank:#d3daf3;--ink:#161c3f;--soft:#4d557c;--line:#aab4da;--fill:#2643bd;--on-fill:#fff;--bad:#ff8a3a;--on-bad:#24130a;--link:#2643bd;
+--display:"Familjen Grotesk","Trebuchet MS",sans-serif;--body:"Atkinson Hyperlegible",Verdana,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ground:#141935;--tank:#252d59;--ink:#eef0fc;--soft:#b3bbe0;--line:#4e5893;--fill:#4d69ea;--link:#a6b6ff}}
+:root[data-theme=dark]{color-scheme:dark;--ground:#141935;--tank:#252d59;--ink:#eef0fc;--soft:#b3bbe0;--line:#4e5893;--fill:#4d69ea;--link:#a6b6ff}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:18px/1.5 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:24px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.018em}
+h1{font-size:clamp(38px,6.2vw,76px)} h2{font-size:clamp(32px,4.8vw,56px)} h3{font-size:22px}
+h1:focus,h2:focus{outline:none}
+p{margin:0;max-width:60ch;text-wrap:pretty} .lead{font-size:clamp(18px,1.9vw,22px);margin-top:18px} .small{font-size:15px;color:var(--soft)} a{color:var(--link)}
+button{font:inherit;color:inherit;cursor:pointer} :focus-visible{outline:3px solid var(--bad);outline-offset:3px}
+header{display:flex;align-items:center;gap:24px;padding-block:14px} header b{font:700 24px var(--display);margin-right:auto} header a{text-decoration:none;color:var(--ink)} header a:hover{text-decoration:underline}
+
+.wrap{max-width:1320px} header{padding-block:12px} header b a{color:var(--ink);text-decoration:none}
+.top{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;padding-block:14px 18px} .clock{font:700 72px/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.03em;min-width:200px}
+.say{font:700 clamp(21px,2.1vw,28px)/1.2 var(--display);min-height:2.4em;display:flex;align-items:center;max-width:none} .top.hot .say{color:var(--ink)} .top.hot .clock{color:var(--bad)}
+.nums{display:flex;gap:28px;text-align:left} .nums strong{display:block;font:700 40px/1 var(--display);font-variant-numeric:tabular-nums} .nums span{font-size:15px;color:var(--soft)}
+.ctl{display:flex;gap:12px;align-items:center;margin-bottom:14px} .ctl button{border:0;background:var(--ink);color:var(--ground);font-weight:700;min-height:44px;padding:6px 16px;min-width:88px} .ctl button.alt{background:var(--tank);color:var(--ink)} .ctl input{flex:1;accent-color:var(--fill);height:44px;min-width:80px}
+.tape{position:relative;display:grid;gap:8px} .lane{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:14px} .lane>b{font-size:17px;line-height:1.2} .lane>b em{display:block;font:400 14px var(--body);color:var(--soft)} .strip{position:relative;height:62px;background:var(--tank);overflow:hidden}
+.strip i{position:absolute;bottom:0;width:3px;height:18px;background:var(--soft);opacity:.55} .strip i.f{height:36px;background:var(--bad);opacity:1;width:4px} .strip i.u{background:var(--fill);height:28px;opacity:1}
+.strip .cover{position:absolute;inset:0 0 0 auto;background:var(--ground);border-left:3px solid var(--ink)} .strip u{position:absolute;top:0;bottom:0;border-left:3px solid var(--ink);padding:3px 0 0 7px;font:700 14px var(--body);text-decoration:none;white-space:nowrap} .hours{display:grid;grid-template-columns:170px 1fr;gap:14px;font-size:14px;color:var(--soft)} .hours div{display:flex;justify-content:space-between}
+.desk{display:grid;grid-template-columns:400px 1fr;gap:20px;margin-top:18px;align-items:start} .desk h2{font-size:22px;margin-bottom:10px} .box{background:var(--tank);padding:20px 24px;min-height:430px}
+.inbox{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:430px;overflow:auto} .inbox button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;border:0;background:var(--tank);padding:9px 14px;border-left:6px solid var(--bad)} .inbox button.done{border-color:var(--fill)} .inbox button.no{border-color:var(--line)} .inbox .big{background:var(--bad);color:var(--on-bad)} .inbox button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px} .inbox b{font-size:16px} .inbox span{font-size:15px;grid-column:1/3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .inbox time{font-size:15px;font-variant-numeric:tabular-nums}
+.box h3{font-size:clamp(23px,2.2vw,30px);margin-bottom:10px} .q{border-left:6px solid var(--soft);padding-left:14px;max-width:80ch;margin-bottom:16px} .m{width:100%;border-collapse:collapse;font-size:17px} .m th{font-weight:400;text-align:left;font-size:15px;color:var(--soft);padding:4px 0} .m td{padding:5px 0;border-top:1px solid var(--line)} .m td:nth-child(n+2){width:170px} .m .y,.m .n{display:inline-block;width:26px;height:26px;background:var(--fill);vertical-align:middle} .m .n{background:none;border:3px dashed var(--bad)} .m .o{background:var(--bad)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px} .row button,.row a.go{border:0;background:var(--ink);color:var(--ground)!important;font-weight:700;min-height:46px;padding:8px 18px;text-decoration:none;display:inline-flex;align-items:center} .row button:hover,.row a.go:hover{background:var(--fill);color:var(--on-fill)!important}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 16px} .ba>div{background:var(--ground);padding:12px 16px;border-top:5px solid var(--soft)} .ba>.new{border-color:var(--bad)} .ba b{font:700 22px var(--display);display:block} .ba p{font-size:16px} .un{display:grid;grid-template-columns:200px 1fr 292px;gap:14px;align-items:center;margin-top:10px} .un div{height:30px;background:var(--ground)} .un i{display:block;height:100%;background:var(--bad)} .un.ok i{background:var(--fill)} .un strong{font:700 20px var(--display)}
+.fix{font:700 22px var(--display);margin:16px 0 14px} footer{padding-block:22px 40px} footer p{max-width:none}
+@media (max-width:900px){.top{grid-template-columns:1fr;gap:10px} .clock{font-size:52px} .nums{justify-content:space-between;gap:12px} .nums strong{font-size:32px} .desk{grid-template-columns:minmax(0,1fr)} .inbox{max-height:280px} .lane,.hours{grid-template-columns:minmax(0,1fr);gap:4px} .hours div span:nth-child(even),.strip u{font-size:0} .tape{grid-template-columns:minmax(0,1fr)} header{gap:14px;font-size:16px;white-space:nowrap} header b{font-size:20px} .hours>span{display:none} .strip{height:44px} .m td:nth-child(n+2){width:84px} .ba{grid-template-columns:1fr} .un{grid-template-columns:1fr auto} .un div{grid-row:2;grid-column:1/3} .ctl{flex-wrap:wrap} .ctl input{order:3;flex-basis:100%} .say{min-height:3.6em}}
+</style></head><body>
+<header class="wrap"><b><a href="./">Unsaid</a></b><a href="./">The story</a><a href="./#engine">Evidence</a><a href="https://github.com/Sudarsh3301/unsaid">GitHub</a></header>
+<main class="wrap">
+<div class="top" id="top"><div class="clock" id="clock">22:00</div><h1 class="say" id="say" aria-live="polite"></h1><div class="nums"><div><strong id="n1">0</strong><span>runs reviewed</span></div><div><strong id="n2">0</strong><span>in your inbox</span></div><div><strong>0</strong><span>crashed</span></div></div></div>
+<div class="ctl"><button id="play">Pause</button><input id="seek" type="range" min="0" max="540" step="1" value="0" aria-label="Time of the night"><button class="alt" id="end">Jump to morning</button></div>
+<div class="tape" id="tape"></div>
+<div class="desk"><section><h2>Inbox</h2><ul class="inbox" id="inbox"></ul></section><section><h2>Why it was flagged</h2><div class="box" id="box"></div></section></div>
+</main>
+<footer class="wrap"><p class="small">Proof of concept. This is a replay on a fast clock: the companies and the night are staged, the runs are recorded and the engine gave every risk score. Shop and airline: a random sample of 360 public <a href="https://github.com/sierra-research/tau2-bench">tau2-bench</a> runs with invented customers (MIT). Contracts: <a href="https://stanfordnlp.github.io/contract-nli/">ContractNLI</a> (CC BY 4.0). Live mode in the code: <code>unsaid.py --old old.jsonl --watch live.jsonl</code></p></footer>
+<script src="legal.js"></script><script src="night.js"></script>
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+const T = 540, UPDATE = 60, TEST1 = 150, TEST2 = 195, CAUSE = 240, L = Object.fromEntries(LEGAL.jobs.map(j => [j.id, j])), ANS = {yes: "Yes", no: "No", silent: "The contract does not say"};
+const hhmm = t => { const m = Math.floor(t + 22 * 60) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+/* every run gets a time in the night */
+const spread = (v, a, b, f) => v.map((x, i) => ({t: a + (b - a) * (i + .2 + .6 * ((i * 7919 % 101) / 101)) / v.length, ...f(x)}));
+const legal = [...spread(NIGHT.legal.before, 0, UPDATE, () => ({})), ...spread(NIGHT.legal.after_2, UPDATE + 2, TEST1, j => L[j].changed ? {f: 1, lost: L[j].new.answer === "silent", id: j} : {})];
+const tests = [...spread(NIGHT.legal.undo_search, TEST1, TEST2, () => ({u: 1})), ...spread(NIGHT.legal.undo_instructions, TEST2, CAUSE, () => ({u: 1}))];
+const shop = spread(NIGHT.retail, 0, T, x => ({...x})), air = spread(NIGHT.airline, 0, T, x => ({...x}));
+const flags = [...shop, ...air].filter(x => x.f).sort((a, b) => a.t - b.t), lost = legal.filter(x => x.lost), ALARM = lost[2].t, all = [...legal, ...shop, ...air].map(x => x.t).sort((a, b) => a - b);
+const NAME = {retail: "Shop support", airline: "Airline support"}, count = (v, t) => v.filter(x => (x.t ?? x) <= t).length;
+flags.forEach((x, i) => x.i = i);
+
+$("#tape").innerHTML = [["Contract review", "legal AI", [...legal, ...tests], `<u data-t="${UPDATE + 60}" style="left:${UPDATE / T * 100}%">New version live</u><u data-t="${TEST1 + 65}" style="left:${TEST1 / T * 100}%">Unsaid tests</u><u data-t="${CAUSE + 125}" style="left:${CAUSE / T * 100}%">Cause found. Waiting for your team.</u>`], ["Shop support", "returns, orders", shop, ""], ["Airline support", "bookings", air, ""]]
+  .map(([n, s, v, u]) => `<div class="lane"><b>${n}<em>${s}</em></b><div class="strip">${v.map(x => `<i class="${x.f ? "f" : x.u ? "u" : ""}" style="left:${(x.t / T * 100).toFixed(2)}%"></i>`).join("")}${u}<div class="cover"></div></div></div>`).join("") + `<div class="hours"><span></span><div>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(h => `<span>${hhmm(h * 60)}</span>`).join("")}</div></div>`;
+
+let t = 0, on = true, sel = null, last = 0, key = ""; const said = {};
+const story = t => t >= T ? `Good morning. Read ${flags.length + 1} items, not ${all.length} runs. ${flags.filter(x => x.bad).length} of the ${flags.length} flagged runs are real failures.`
+  : t >= CAUSE + 45 ? "The night goes on. Every run is compared with other runs of the same job."
+  : t >= CAUSE ? 'Cause found: the instruction "be quick". The cheap search tool is innocent.'
+  : t >= TEST2 ? 'That was not the cause. Now Unsaid takes back "be quick" and runs the jobs again.'
+  : t >= TEST1 ? "Unsaid takes back the new search tool and runs the 60 jobs again."
+  : t >= ALARM ? `Alarm: ${count(lost, t)} contract answers changed to "the contract does not say".`
+  : t >= UPDATE ? 'Contract review got an update: a cheaper search tool, and "be quick".' : "Everyone goes home. Unsaid reviews every run as it finishes.";
+
+function incident() { const c = L.J003, n = count(lost, t), un = (n, k, ok, from) => t >= from ? `<div class="un ${ok ? "ok" : ""}"><b>${n}</b><div><i style="width:${k / 15 * 100}%"></i></div><strong>${k} of 15 changed answers back</strong></div>` : "";
+  const head = `<h3>${n} contract answers now say "the contract does not say"</h3>`, ex = `<p><b>1 of them.</b> ${esc(c.ask)}</p><div class="ba"><div><span class="small">Before the update</span><b>${ANS[c.old.answer]}</b><p>${esc(c.old.note)}</p></div><div class="new"><span class="small">After the update</span><b>${ANS[c.new.answer]}</b><p>${esc(c.new.note)}</p></div></div>`;
+  if (t < TEST2) return head + ex + `<p><b>${t < TEST1 ? "Next: undo 1 change at a time, to find the cause." : "Undo test 1 is running: the search tool."}</b></p>`;
+  return head + un("Undo the search tool", 6, 0, TEST2) + un('Undo "be quick"', 11, 1, CAUSE) + `<p class="fix">${t < CAUSE ? 'Undo test 2 is running: "be quick".' : 'Take back "be quick". Keep the cheap search tool.'}</p>` + ex + (t >= CAUSE ? `<div class="row"><a class="go" href="./#broke">Read the full story</a></div>` : ""); }
+function run(x) { const a = said[x.i], miss = x.rows.filter(r => !r[1] && r[2] * 2 > x.n).length, extra = x.rows.filter(r => r[1] && r[2] < 3).length;
+  return `<h3>${NAME[x.d]}: risk ${Math.round(x.p * 100)} of 100</h3><p class="q">${esc(x.ask)}</p><table class="m"><thead><tr><th>What the AI changed</th><th>This run</th><th>Same job, other runs</th></tr></thead><tbody>${x.rows.slice(0, 6).map(r => `<tr><td>${esc(r[0])}</td><td><i class="${r[1] ? r[2] < 3 ? "y o" : "y" : "n"}" role="img" aria-label="${r[1] ? "yes" : "no"}"></i></td><td>${r[2]} of ${x.n}</td></tr>`).join("")}</tbody></table>
+  <p style="margin-top:12px"><b>${miss && extra ? "It skipped what the others did, and did something else." : miss ? "It skipped what most other runs did." : "Most other runs did not do this."}</b> The run ended normally.</p>
+  <div class="row">${a === undefined ? `<span>Is it a real failure?</span><button data-a="1">Yes, real</button><button data-a="0">No, it is fine</button>` : `<b>${x.bad ? "Real failure." : "False alarm."}</b><span>The official test of this job says that the run ${x.bad ? "failed" : "passed"}. ${!!x.bad === a ? "You agree." : "You said the opposite."}</span>`}</div>`; }
+
+function draw(force) {
+  $("#clock").textContent = hhmm(t); $("#seek").value = t; document.querySelectorAll("u").forEach(u => u.style.color = t >= u.dataset.t ? "" : "transparent"); document.querySelectorAll(".cover").forEach(c => c.style.width = (1 - t / T) * 100 + "%");
+  const f = flags.filter(x => x.t <= t), inc = t >= ALARM, n = count(lost, t), k = [f.length, inc, n, t >= TEST1, t >= TEST2, t >= CAUSE, sel, t >= T].join();
+  $("#n1").textContent = count(all, t); $("#n2").textContent = f.length + inc; const s = story(t); if ($("#say").textContent !== s) $("#say").textContent = s; $("#top").className = "top" + (inc && t < CAUSE ? " hot" : "");
+  if (k === key && !force) return; key = k;
+  if (typeof sel === "number" && !(flags[sel].t <= t) || sel === "inc" && !inc) sel = null;
+  const cur = sel ?? (inc ? "inc" : f.length ? f[0].i : null);
+  $("#inbox").innerHTML = (inc ? `<li><button class="big" data-s="inc" aria-pressed="${cur === "inc"}"><b>1 problem, ${n} answers</b><time>${hhmm(ALARM)}</time><span>Contract review. ${t >= CAUSE ? 'Cause: "be quick"' : t >= TEST1 ? "Undo tests are running" : "Looking for the cause"}</span></button></li>` : "")
+    + [...f].reverse().map(x => `<li><button data-s="${x.i}" class="${said[x.i] === undefined ? "" : x.bad ? "done" : "no"}" aria-pressed="${cur === x.i}"><b>${NAME[x.d]}, risk ${Math.round(x.p * 100)}</b><time>${hhmm(x.t)}</time><span>${esc(x.ask)}</span></button></li>`).join("");
+  $("#box").innerHTML = cur === null ? "<h3>Nothing to read yet.</h3><p>All runs end like the other runs of the same job.</p>" : cur === "inc" ? incident() : run(flags[cur]);
+}
+function set(v) { t = Math.max(0, Math.min(T, v)); if (t >= T) on = false; $("#play").textContent = t >= T ? "Replay" : on ? "Pause" : "Play"; draw(); }
+function tick(now) { if (on) set(t + Math.min(100, now - last) / 1000 * 7); last = now; requestAnimationFrame(tick); }
+$("#play").onclick = () => { if (t >= T) { t = 0; sel = null; on = true; for (const k in said) delete said[k]; } else on = !on; set(t); };
+$("#seek").oninput = e => { on = false; set(+e.target.value); }; $("#end").onclick = () => { sel = null; set(T); };
+$("#inbox").onclick = e => { const b = e.target.closest("[data-s]"); if (b) { sel = b.dataset.s === "inc" ? "inc" : +b.dataset.s; draw(true); } };
+$("#box").onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return; const p = document.querySelector("#inbox [aria-pressed=true]").dataset.s; sel = +p; said[p] = b.dataset.a === "1"; draw(true); };
+const start = new URLSearchParams(location.search).get("t"); if (start !== null || matchMedia("(prefers-reduced-motion:reduce)").matches) { on = false; t = start === null ? T : +start; }
+set(t); requestAnimationFrame(n => { last = n; tick(n); });
+</script></body></html>

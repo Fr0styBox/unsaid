@@ -2,12 +2,13 @@
 
   python unsaid.py --demo
   python unsaid.py --old old.jsonl --new new.jsonl --undo "search tool=undo1.jsonl" --undo "instructions=undo2.jsonl" [--key key.json] [--save lessons.json]
+  python unsaid.py --old old.jsonl --watch live.jsonl           24/7: reviews each run in the moment that it finishes
   python unsaid.py --old old.jsonl --fingerprint old.prints     then delete old.jsonl, and use --old old.prints at the next update
 
 A log has one line for each tool call: {"job": "J001", "tool": "find", "args": [...], "out": "..."}. The line with tool "answer" holds the answer in args[0].
 Add --also other.jsonl for the same jobs done by another agent or model: the ranking gets better.
 An undo log is the new version with one change taken back. No answer key is needed. With a key, wrong answers are counted too."""
-import argparse, collections, hashlib, json, os, secrets, sys
+import argparse, collections, hashlib, json, os, secrets, sys, time
 from engine.engine import risk
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -60,6 +61,33 @@ def check(old, new, undo, key=None, salt=None, also=()):
     return dict(jobs=len(jobs), no_answer=lost, calls=[mean(oc, jobs), mean(nc, jobs)], groups=groups, changed=len(changed), wrong=[wrong(O), wrong(W)], undo=rows, guilty=best["change"] if clear else None, answers=(O, W),
                 risk={j: risk(run(W, nc, j), [run(A, c, j) for A, c in logs if j in A], [run(A, c, j) for A, c in more if j in A]) for j in jobs})
 
+def follow(path, wait=1):  # like tail -f: every line, then wait for new ones. wait=0: stop at the end
+    with open(path, encoding="utf-8") as f:
+        part = ""
+        while True:
+            line = f.readline()
+            if line: part += line
+            elif not wait: return
+            else: time.sleep(wait)
+            if part.endswith("\n"): yield part; part = ""
+
+def watch(old, live, also=(), wait=1, alarm=3):
+    """Continuous review. The old version and the other models are the reference, so a repeated failure never becomes normal"""
+    O, oc = read(old); more = [read(p) for p in also]; steps, seen, open_ = collections.Counter(), 0, collections.defaultdict(set)
+    for line in follow(live, wait):
+        if not line.strip(): continue
+        try: x = json.loads(line); j = x["job"]; steps[j] += 1; done = x["tool"] == "answer" and [*x["args"], "", ""][:3]
+        except (ValueError, KeyError, TypeError): print(f"skipped, not in the log format: {line.strip()[:80]}", flush=True); continue
+        if not done: continue
+        A, c = {j: done}, {j: steps.pop(j)}; seen += 1
+        if j not in O: print(f"{seen}  {j}  new job, no reference yet", flush=True); continue
+        r = risk(run(A, c, j), [run(O, oc, j)], [run(B, d, j) for B, d in more if j in B]); new = done[0] != O[j][0]
+        print(f"{seen}  {j}  risk {r:.2f}  {'CHANGED ' + str(O[j][0]) + ' -> ' + str(done[0]) if new else 'ok'}", flush=True)
+        if new:
+            g = open_[str(done[0])]; g.add(j)
+            if len(g) == alarm: print(f"ALARM  {alarm} jobs now say '{done[0]}': {', '.join(sorted(g))}. Run the undo tests to find the cause.", flush=True)
+    return seen, open_
+
 run = lambda A, c, j: (frozenset(), A[j][0], c[j], 0)   # what the engine sees: the result and the number of steps, no text
 mean = lambda c, jobs: round(sum(c[j] for j in jobs) / max(1, len(jobs)), 1)
 
@@ -80,10 +108,13 @@ def lessons(r):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--old"); p.add_argument("--new"); p.add_argument("--undo", action="append", default=[], metavar="NAME=LOG"); p.add_argument("--also", action="append", default=[], metavar="LOG"); p.add_argument("--key"); p.add_argument("--save"); p.add_argument("--fingerprint", metavar="OUT"); p.add_argument("--demo", action="store_true"); a = p.parse_args()
+    p.add_argument("--old"); p.add_argument("--new"); p.add_argument("--undo", action="append", default=[], metavar="NAME=LOG"); p.add_argument("--also", action="append", default=[], metavar="LOG"); p.add_argument("--key"); p.add_argument("--save"); p.add_argument("--watch", metavar="LIVE_LOG"); p.add_argument("--fingerprint", metavar="OUT"); p.add_argument("--demo", action="store_true"); a = p.parse_args()
     if a.demo:
         d = os.path.join(HERE, "nda_agent", "runs", "").replace("\\", "/"); a.old, a.new, a.key = d + "before.jsonl", d + "after_2.jsonl", HERE + "/nda_agent/key.json"; a.undo = ["search tool=" + d + "undo_search.jsonl", "instructions=" + d + "undo_instructions.jsonl"]
     if a.fingerprint and a.old: fingerprint(a.old, a.fingerprint, salt()); print(f"Saved {a.fingerprint}: salted hashes and step counts, no text. You can delete {a.old}. Keep unsaid.salt private."); sys.exit()
+    if a.watch and a.old:
+        try: watch(a.old, a.watch, a.also)
+        except KeyboardInterrupt: sys.exit()
     if not (a.old and a.new): p.error("give --old and --new, or --demo")
     if any("=" not in u for u in a.undo): p.error("--undo needs NAME=LOG")
     r = check(a.old, a.new, [u.split("=", 1) for u in a.undo], json.load(open(a.key, encoding="utf-8")) if a.key else None, salt() if a.old.endswith(".prints") else None, a.also); report(r)

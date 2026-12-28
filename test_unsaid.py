@@ -32,4 +32,8 @@ x, y, z = (frozenset("ab"), "", 3, 0), (frozenset("a"), "", 3, 0), (None, "", 0,
 for r in (x, y): s = signals(r, [x, y, z, y]); assert abs(risk(r, [x, y, z, y]) - (1 - (s[0] + s[1]) / 2)) < 1e-9
 assert risk(z, [x, y, z]) == 1 and risk(x, [x]) == 0 and risk(x, [x], [z]) == .5
 assert check(R + "before.jsonl", R + "after_2.jsonl", undo, also=[R + "after_1.jsonl"])["changed"] == 15
+# continuous review: the same changes as the check after the update, and a broken line does not stop it
+from unsaid import watch
+seen, groups = watch(R + "before.jsonl", R + "after_2.jsonl", wait=0); assert seen == 60 and sorted(map(len, groups.values())) == [2, 13]
+assert watch(R + "before.jsonl", log("not a run", say("J000", ["yes"]), say("new", ["x"])), wait=0)[0] == 2
 print("ok")
