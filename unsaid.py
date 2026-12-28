@@ -14,8 +14,10 @@ def read(path):
     with open(path, encoding="utf-8") as f:
         for line in f:
             if not line.strip(): continue
-            x = json.loads(line); calls[x["job"]] += 1
-            if x["tool"] == "answer": answers[x["job"]] = (list(x["args"]) + ["", ""])[:3]
+            try:
+                x = json.loads(line); calls[x["job"]] += 1
+                if x["tool"] == "answer": answers[x["job"]] = (list(x["args"]) + ["", ""])[:3]
+            except (ValueError, KeyError, TypeError): sys.exit(f'{path}: this line is not in the log format. Expected {{"job": "J001", "tool": "find", "args": ["notice"], "out": "..."}}, got: {line.strip()[:120]}')
     if not answers: sys.exit(f"{path}: no line with tool \"answer\"")
     return answers, calls
 

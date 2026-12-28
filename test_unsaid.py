@@ -8,4 +8,8 @@ assert [r["guilty"] for r in got] == ["instructions", "instructions", None, None
 assert got[1]["groups"]["yes", "silent"][0] == "J003" and [u["wrong"] for u in got[1]["undo"]] == [23, 16]
 kept = json.dumps(lessons(got[1])); assert "J003" not in kept and "clause" not in kept.lower()                # no job and no text stays
 same = check(R + "before.jsonl", R + "before.jsonl", undo); assert same["changed"] == 0 and same["guilty"] is None
-print("ok")
+import os, tempfile
+with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as f: f.write('{"id": 1}\n')
+try: check(f.name, f.name, []); raise AssertionError
+except SystemExit as e: assert "not in the log format" in str(e)
+os.unlink(f.name); print("ok")
