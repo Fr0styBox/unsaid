@@ -20,4 +20,10 @@ stops(log({"id": 1}), log({"id": 1}), "not in the log format"); stops(log(say("1
 a, b = log(say("1", ["Acme Corp must pay Jane Doe 40000"])), log(say("1", ["no"])); one = check(a, b, [("x", a)])
 assert "Acme" not in json.dumps(lessons(one)) and one["guilty"] is None                                       # client text never stays, 1 job is no proof
 assert check(R + "before.jsonl", R + "after_2.jsonl", [("x", a)])["undo"][0]["missing"] == 60
+# zero data retention: the log is gone, the verdict is the same
+from unsaid import fingerprint
+S = b"x" * 32; f = log(); fingerprint(R + "before.jsonl", f, S); raw = open(f).read(); assert len(raw.splitlines()) == 60 and "J003" not in raw and "silent" not in raw and "lause" not in raw
+for i in (1, 2, 3, 4):
+    a, b = check(R + "before.jsonl", R + f"after_{i}.jsonl", undo), check(f, R + f"after_{i}.jsonl", undo, salt=S)
+    assert (a["changed"], a["guilty"], a["calls"], a["undo"], dict(a["groups"]), a["risk"]) == (b["changed"], b["guilty"], b["calls"], b["undo"], dict(b["groups"]), b["risk"])
 print("ok")

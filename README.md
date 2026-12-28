@@ -24,11 +24,33 @@ The cheap tool was the obvious suspect. We took it back: 24 wrong answers became
 
 ## 100 alarms. How many are real?
 
-![Of 100 alarms, how many are real failures? Monitoring 40, AI text model 57, AI transformer 62, Jev 83, Unsaid 90.](docs/benchmark.png)
+![Precision when each method flags its top 10% of runs. Heuristics 40, TF-IDF with logistic regression 57, ModernBERT 62, Jev 83, Unsaid with Jev 90.](docs/benchmark.png)
 
-**10 false alarms. The strongest AI reader alone has 17, and monitoring has 60.** Unsaid is our engine with [Jev](https://typesafe.ai) as its reader. The engine works without it too: 84 of 100, with no labels and on your own machine.
+tau2-bench retail and airline, 2,196 runs, held-out tasks. The engine alone, with no labels and no model call, reaches **84%** precision. With [Jev](https://typesafe.ai) as a second opinion, it reaches **90%**.
 
-On the legal AI, 24 answers were wrong. Monitoring found 3, Claude Sonnet as a judge 8, Jev with the whole contract 14, and **Unsaid 16**. [How we tested](phone/results/E18.md).
+On the legal agent, 24 answers were wrong. An LLM judge (Claude Sonnet) found 8, Jev with the contract 14, and **Unsaid + Jev 16**. [Method and all rows](phone/results/E18.md).
+
+## Cost and speed
+
+| To score 50,000 runs | Precision | Time | API cost | Runs on |
+|---|---|---|---|---|
+| LLM judge, Claude Sonnet | n/a | n/a | $623 | API |
+| ModernBERT, 149M | 62% | 4.5 hours | $0 | 1 laptop GPU |
+| Jev | 83% | 2.7 hours | $13 | API |
+| **Unsaid engine** | **84%** | **5 seconds** | **$0** | **1 CPU core** |
+
+The 5 seconds go from raw logs (0.66 GB) to scores. [How we measured](phone/results/E20.md).
+
+## Zero data retention
+
+The engine only asks if 2 runs ended the same way. A salted hash can answer that, so the logs can go.
+
+```bash
+python unsaid.py --old old.jsonl --fingerprint old.prints   # then delete old.jsonl
+python unsaid.py --old old.prints --new new.jsonl --undo "prompt=undo_prompt.jsonl"
+```
+
+222 KB of logs become 5 KB of salted hashes and step counts. The verdict is the same with and without the logs, and [the test](test_unsaid.py) checks this. There is no model call and no text at rest. Jev is optional: it sends text to an API, so leave it off for client data.
 
 ## 60 jobs, not 60 answers
 
@@ -47,7 +69,6 @@ A customer complains? Add 1 job of that type. The set grows with your product.
 | A customer finds the failure | Your team finds it on the day of the update |
 | An engineer reads runs, one by one | The failures come in groups |
 | The team blames the obvious suspect | One change is taken back, and you see the result |
-| A person reads about 50 runs a day | 50,000 runs in about 5 seconds, on 1 processor core |
 
 **Why not an AI judge?** It gives an opinion on what your AI said, and a wrong answer can sound right. Unsaid compares what your AI did, takes back 1 change, and checks if the old answers return.
 
@@ -63,7 +84,7 @@ A real run. The agent fixed 3 things and stopped, with no error. All 6 other run
 
 **It never sees a word, a tool name or your product.** On day 1 it needs only 2 of the signals and no labels. Then your team confirms flags, and it learns to use all 14.
 
-| Of 100 alarms, how many are real? | Picked at random | **Day 1, no labels** | **After 200 confirmed runs** | All runs confirmed |
+| Precision on the top 10%, in % | Base rate | **Day 1, no labels** | **After 200 confirmed runs** | All runs confirmed |
 |---|---|---|---|---|
 | Phone support | 11 | **55** | **70** | 79 |
 | Coding agents | 40 | **84** | **95** | 97 |
@@ -81,7 +102,6 @@ A real run. The agent fixed 3 things and stopped, with no error. All 6 other run
 - **No answer key and no AI judge.** Right results repeat across versions more often than wrong ones, and 3 versions are enough to start.
 - **Less to read.** On phone support, QA can skip 85% of the finished runs, and 99% of those are right.
 - **A failure that was on no list.** After an update, a phone support agent asked customers to pay a bill that they never asked about: 0 of 456 runs before, 175 after. 55 of those runs passed the official test. We found it when we read the runs with AI, and then counted it with one simple rule.
-- **Your documents stay with you.** The check runs on your own machine, and it can keep counts only: 912 runs became 21 KB.
 
 ## Try it
 

@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 phone/data/
 lessons.json
+unsaid.salt
+*.prints
