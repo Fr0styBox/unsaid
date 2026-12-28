@@ -1,0 +1,30 @@
+{"id": "retail_00", "groups": ["g3", "g10"], "unknown": false, "why": ""}
+{"id": "retail_02", "groups": ["g2", "g3", "g4"], "unknown": false, "why": ""}
+{"id": "retail_04", "groups": ["g3", "g4", "g8"], "unknown": false, "why": ""}
+{"id": "retail_07", "groups": ["g5", "g6"], "unknown": false, "why": ""}
+{"id": "retail_09", "groups": ["g3"], "unknown": false, "why": ""}
+{"id": "retail_10", "groups": ["g8"], "unknown": false, "why": ""}
+{"id": "retail_13", "groups": ["g3", "g10"], "unknown": false, "why": ""}
+{"id": "retail_15", "groups": [], "unknown": false, "why": ""}
+{"id": "retail_16", "groups": ["g1"], "unknown": false, "why": ""}
+{"id": "retail_23", "groups": ["g4"], "unknown": false, "why": ""}
+{"id": "retail_24", "groups": ["g1", "g4", "g5", "g8"], "unknown": false, "why": ""}
+{"id": "retail_26", "groups": ["g3", "g8"], "unknown": false, "why": ""}
+{"id": "retail_28", "groups": ["g1", "g3", "g5", "g9", "g10"], "unknown": false, "why": ""}
+{"id": "retail_32", "groups": ["g1", "g4"], "unknown": false, "why": ""}
+{"id": "retail_36", "groups": ["g3", "g4", "g5"], "unknown": false, "why": ""}
+{"id": "retail_37", "groups": ["g1", "g2", "g3", "g5", "g7", "g8", "g9", "g10"], "unknown": false, "why": ""}
+{"id": "retail_40", "groups": ["g4"], "unknown": false, "why": ""}
+{"id": "retail_41", "groups": ["g3", "g4", "g8", "g10"], "unknown": false, "why": ""}
+{"id": "retail_42", "groups": ["g1", "g3", "g8", "g10"], "unknown": false, "why": ""}
+{"id": "retail_43", "groups": [], "unknown": false, "why": ""}
+{"id": "retail_45", "groups": ["g4"], "unknown": false, "why": ""}
+{"id": "retail_46", "groups": ["g3", "g10"], "unknown": false, "why": ""}
+{"id": "retail_47", "groups": ["g3", "g4", "g8"], "unknown": false, "why": ""}
+{"id": "retail_48", "groups": ["g4", "g10"], "unknown": false, "why": ""}
+{"id": "retail_51", "groups": ["g1", "g3", "g4", "g10"], "unknown": false, "why": ""}
+{"id": "retail_52", "groups": ["g1", "g3", "g4", "g8"], "unknown": false, "why": ""}
+{"id": "retail_55", "groups": [], "unknown": false, "why": ""}
+{"id": "retail_57", "groups": ["g2", "g3", "g4"], "unknown": false, "why": ""}
+{"id": "retail_58", "groups": ["g2", "g5"], "unknown": false, "why": ""}
+{"id": "retail_59", "groups": ["g3", "g4", "g10"], "unknown": false, "why": ""}

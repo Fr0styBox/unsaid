@@ -1,0 +1,109 @@
+[
+ {
+  "id": "g1",
+  "name": "Sent a payment request nobody asked for",
+  "definition": "Agent sent a payment request although the customer raised no bill, payment or suspension issue.",
+  "examples": [
+   "telecom_00",
+   "telecom_02",
+   "telecom_04",
+   "telecom_05",
+   "telecom_07",
+   "telecom_12",
+   "telecom_18",
+   "telecom_19",
+   "telecom_26",
+   "telecom_54"
+  ]
+ },
+ {
+  "id": "g2",
+  "name": "Missed exhausted data, never offered refuel",
+  "definition": "The customer's line had used more data than its limit and the agent never offered or applied a refuel.",
+  "examples": [
+   "telecom_02",
+   "telecom_22",
+   "telecom_32",
+   "telecom_37",
+   "telecom_43",
+   "telecom_49"
+  ]
+ },
+ {
+  "id": "g3",
+  "name": "Left customer line roaming disabled",
+  "definition": "The customer's own line showed roaming disabled, the agent never enabled it, and the problem went to a human.",
+  "examples": [
+   "telecom_23",
+   "telecom_35",
+   "telecom_59",
+   "telecom_45"
+  ]
+ },
+ {
+  "id": "g4",
+  "name": "Never got phone data roaming turned on",
+  "definition": "A diagnostic showed the phone's data roaming off while the customer needed it, and it was never turned on.",
+  "examples": [
+   "telecom_05",
+   "telecom_21",
+   "telecom_38",
+   "telecom_45"
+  ]
+ },
+ {
+  "id": "g5",
+  "name": "Checked or changed the wrong line",
+  "definition": "Agent read usage or changed settings on a line whose number is not the customer's.",
+  "examples": [
+   "telecom_13",
+   "telecom_48"
+  ]
+ },
+ {
+  "id": "g6",
+  "name": "Changed the account without being asked",
+  "definition": "Agent disabled or enabled roaming, or charged a data refuel, with no request, agreement or travel need from the customer.",
+  "examples": [
+   "telecom_12",
+   "telecom_18",
+   "telecom_32",
+   "telecom_43",
+   "telecom_51"
+  ]
+ },
+ {
+  "id": "g7",
+  "name": "Transferred without testing the problem",
+  "definition": "Agent transferred to a human without any network, speed or MMS test, with no SIM lock or suspension to justify it.",
+  "examples": [
+   "telecom_04",
+   "telecom_07"
+  ]
+ },
+ {
+  "id": "g8",
+  "name": "Made malformed lookup calls",
+  "definition": "An agent call failed because of a wrong argument name, missing argument, or a tool or app name given as a record ID.",
+  "examples": [
+   "telecom_00",
+   "telecom_04",
+   "telecom_17",
+   "telecom_59"
+  ]
+ },
+ {
+  "id": "g9",
+  "name": "Repeated identical lookups",
+  "definition": "Agent repeated the same lookup with the same arguments although nothing had changed.",
+  "examples": [
+   "telecom_02",
+   "telecom_05",
+   "telecom_23",
+   "telecom_37",
+   "telecom_45",
+   "telecom_50",
+   "telecom_54"
+  ]
+ }
+]

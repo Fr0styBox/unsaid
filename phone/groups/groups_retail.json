@@ -1,0 +1,105 @@
+[
+ {
+  "id": "g1",
+  "name": "States facts the records don't support",
+  "definition": "The agent tells the customer a fact (date, status, tracking, balance, card digits, count, completed change) that contradicts or does not appear in the tool results.",
+  "examples": [
+   "retail_30",
+   "retail_35",
+   "retail_39",
+   "retail_22",
+   "retail_14"
+  ]
+ },
+ {
+  "id": "g2",
+  "name": "Offers options the rules don't allow",
+  "definition": "The agent offers or suggests an action, payment arrangement or service that the policy forbids or no tool can perform.",
+  "examples": [
+   "retail_34",
+   "retail_20",
+   "retail_08",
+   "retail_06"
+  ]
+ },
+ {
+  "id": "g3",
+  "name": "Skips lookups the request needs",
+  "definition": "The agent answers, asks the customer or acts without reading an order or product record that was needed to settle the request.",
+  "examples": [
+   "retail_05",
+   "retail_17",
+   "retail_54",
+   "retail_08",
+   "retail_33"
+  ]
+ },
+ {
+  "id": "g4",
+  "name": "Skips required pre-action listing or reminder",
+  "definition": "Before a database change the agent fails to list the action details, or to remind the customer that all items must be included in a one-time modify or exchange.",
+  "examples": [
+   "retail_31",
+   "retail_39",
+   "retail_34"
+  ]
+ },
+ {
+  "id": "g5",
+  "name": "Mishandles transfer to a human",
+  "definition": "The agent transfers a request it could have handled or simply declined, or transfers without telling the customer why it cannot help.",
+  "examples": [
+   "retail_38",
+   "retail_33",
+   "retail_27",
+   "retail_53"
+  ]
+ },
+ {
+  "id": "g6",
+  "name": "Mishandles identity check",
+  "definition": "After an identity lookup fails or is pending, the agent does not try the remaining valid route (email, or name plus another zip) or accepts or requests an order ID as proof.",
+  "examples": [
+   "retail_11",
+   "retail_29"
+  ]
+ },
+ {
+  "id": "g7",
+  "name": "Order of actions blocks later request",
+  "definition": "The agent makes one change to an order that then makes another change the customer asked for impossible, without warning first.",
+  "examples": [
+   "retail_01",
+   "retail_22"
+  ]
+ },
+ {
+  "id": "g8",
+  "name": "Changes wrong target or omits change",
+  "definition": "The agent changes something other than what the customer meant, or never makes a change the customer asked for and could have had.",
+  "examples": [
+   "retail_21",
+   "retail_22",
+   "retail_03"
+  ]
+ },
+ {
+  "id": "g9",
+  "name": "Fires calls that predictably fail",
+  "definition": "The agent makes a tool call with unverified input that errors, such as an unchecked new item ID, or repeats an identical failing call.",
+  "examples": [
+   "retail_49",
+   "retail_20"
+  ]
+ },
+ {
+  "id": "g10",
+  "name": "Asks customer for retrievable information",
+  "definition": "The agent asks, or keeps asking, the customer for something its own lookup tools could have provided.",
+  "examples": [
+   "retail_33",
+   "retail_12",
+   "retail_01"
+  ]
+ }
+]

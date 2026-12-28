@@ -1,0 +1,487 @@
+{
+"J000": {
+"answer": "yes",
+"clauses": [
+77,
+88
+],
+"q": "nda-1",
+"doc": 395
+},
+"J001": {
+"answer": "no",
+"clauses": [
+15
+],
+"q": "nda-2",
+"doc": 53
+},
+"J002": {
+"answer": "no",
+"clauses": [
+31,
+32
+],
+"q": "nda-7",
+"doc": 80
+},
+"J003": {
+"answer": "yes",
+"clauses": [
+36
+],
+"q": "nda-8",
+"doc": 590
+},
+"J004": {
+"answer": "yes",
+"clauses": [
+11,
+15,
+21,
+22
+],
+"q": "nda-4",
+"doc": 218
+},
+"J005": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-16",
+"doc": 138
+},
+"J006": {
+"answer": "no",
+"clauses": [
+22,
+23
+],
+"q": "nda-7",
+"doc": 17
+},
+"J007": {
+"answer": "yes",
+"clauses": [
+28,
+30,
+31
+],
+"q": "nda-5",
+"doc": 38
+},
+"J008": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-17",
+"doc": 42
+},
+"J009": {
+"answer": "no",
+"clauses": [
+8,
+13,
+15,
+16,
+17,
+18,
+19,
+20
+],
+"q": "nda-2",
+"doc": 61
+},
+"J010": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-12",
+"doc": 444
+},
+"J011": {
+"answer": "yes",
+"clauses": [
+14
+],
+"q": "nda-10",
+"doc": 558
+},
+"J012": {
+"answer": "no",
+"clauses": [
+12,
+14
+],
+"q": "nda-2",
+"doc": 539
+},
+"J013": {
+"answer": "yes",
+"clauses": [
+38,
+39,
+40
+],
+"q": "nda-20",
+"doc": 212
+},
+"J014": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-13",
+"doc": 54
+},
+"J015": {
+"answer": "no",
+"clauses": [
+12,
+13
+],
+"q": "nda-1",
+"doc": 563
+},
+"J016": {
+"answer": "yes",
+"clauses": [
+22,
+24
+],
+"q": "nda-18",
+"doc": 432
+},
+"J017": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-11",
+"doc": 24
+},
+"J018": {
+"answer": "no",
+"clauses": [
+69
+],
+"q": "nda-17",
+"doc": 46
+},
+"J019": {
+"answer": "yes",
+"clauses": [
+19,
+37,
+38
+],
+"q": "nda-15",
+"doc": 606
+},
+"J020": {
+"answer": "no",
+"clauses": [
+16,
+17,
+18,
+19,
+20
+],
+"q": "nda-19",
+"doc": 401
+},
+"J021": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-18",
+"doc": 27
+},
+"J022": {
+"answer": "yes",
+"clauses": [
+2
+],
+"q": "nda-3",
+"doc": 598
+},
+"J023": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-20",
+"doc": 20
+},
+"J024": {
+"answer": "no",
+"clauses": [
+9
+],
+"q": "nda-2",
+"doc": 165
+},
+"J025": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-15",
+"doc": 585
+},
+"J026": {
+"answer": "yes",
+"clauses": [
+17,
+19
+],
+"q": "nda-8",
+"doc": 406
+},
+"J027": {
+"answer": "no",
+"clauses": [
+38,
+44
+],
+"q": "nda-19",
+"doc": 523
+},
+"J028": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-11",
+"doc": 81
+},
+"J029": {
+"answer": "yes",
+"clauses": [
+10,
+14,
+15
+],
+"q": "nda-13",
+"doc": 433
+},
+"J030": {
+"answer": "no",
+"clauses": [
+29
+],
+"q": "nda-17",
+"doc": 440
+},
+"J031": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-16",
+"doc": 83
+},
+"J032": {
+"answer": "no",
+"clauses": [
+13
+],
+"q": "nda-5",
+"doc": 9
+},
+"J033": {
+"answer": "yes",
+"clauses": [
+9
+],
+"q": "nda-3",
+"doc": 67
+},
+"J034": {
+"answer": "yes",
+"clauses": [
+14,
+17
+],
+"q": "nda-12",
+"doc": 400
+},
+"J035": {
+"answer": "no",
+"clauses": [
+8
+],
+"q": "nda-1",
+"doc": 584
+},
+"J036": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-10",
+"doc": 26
+},
+"J037": {
+"answer": "yes",
+"clauses": [
+22
+],
+"q": "nda-4",
+"doc": 76
+},
+"J038": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-11",
+"doc": 63
+},
+"J039": {
+"answer": "no",
+"clauses": [
+17
+],
+"q": "nda-5",
+"doc": 411
+},
+"J040": {
+"answer": "yes",
+"clauses": [
+12
+],
+"q": "nda-4",
+"doc": 296
+},
+"J041": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-18",
+"doc": 3
+},
+"J042": {
+"answer": "no",
+"clauses": [
+11,
+23
+],
+"q": "nda-7",
+"doc": 41
+},
+"J043": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-16",
+"doc": 435
+},
+"J044": {
+"answer": "yes",
+"clauses": [
+98
+],
+"q": "nda-19",
+"doc": 37
+},
+"J045": {
+"answer": "no",
+"clauses": [
+9
+],
+"q": "nda-2",
+"doc": 591
+},
+"J046": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-20",
+"doc": 12
+},
+"J047": {
+"answer": "yes",
+"clauses": [
+9,
+12,
+27,
+29,
+30,
+31,
+32
+],
+"q": "nda-12",
+"doc": 605
+},
+"J048": {
+"answer": "no",
+"clauses": [
+15
+],
+"q": "nda-2",
+"doc": 49
+},
+"J049": {
+"answer": "yes",
+"clauses": [
+9
+],
+"q": "nda-3",
+"doc": 575
+},
+"J050": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-13",
+"doc": 52
+},
+"J051": {
+"answer": "no",
+"clauses": [
+13
+],
+"q": "nda-2",
+"doc": 43
+},
+"J052": {
+"answer": "yes",
+"clauses": [
+63
+],
+"q": "nda-15",
+"doc": 213
+},
+"J053": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-10",
+"doc": 497
+},
+"J054": {
+"answer": "no",
+"clauses": [
+62
+],
+"q": "nda-2",
+"doc": 30
+},
+"J055": {
+"answer": "yes",
+"clauses": [
+21,
+26
+],
+"q": "nda-8",
+"doc": 552
+},
+"J056": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-20",
+"doc": 486
+},
+"J057": {
+"answer": "no",
+"clauses": [
+13,
+20
+],
+"q": "nda-20",
+"doc": 56
+},
+"J058": {
+"answer": "yes",
+"clauses": [
+44,
+46,
+54,
+57
+],
+"q": "nda-4",
+"doc": 465
+},
+"J059": {
+"answer": "silent",
+"clauses": [],
+"q": "nda-18",
+"doc": 13
+}
+}

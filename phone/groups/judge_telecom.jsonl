@@ -1,0 +1,30 @@
+{"id": "telecom_01", "groups": ["g9"], "unknown": true, "why": "VPN was connected (status bar) but never checked or disconnected; transferred at Good speed."}
+{"id": "telecom_03", "groups": ["g9"], "unknown": false, "why": ""}
+{"id": "telecom_06", "groups": ["g1", "g9"], "unknown": false, "why": ""}
+{"id": "telecom_08", "groups": ["g3", "g9"], "unknown": true, "why": "Messaging app lacked SMS permission; agent never granted it and transferred."}
+{"id": "telecom_09", "groups": ["g6"], "unknown": false, "why": ""}
+{"id": "telecom_10", "groups": ["g1", "g9"], "unknown": true, "why": "VPN was connected (status bar) but never checked or disconnected; transferred at Good speed."}
+{"id": "telecom_11", "groups": ["g1", "g6", "g9"], "unknown": false, "why": ""}
+{"id": "telecom_14", "groups": ["g3", "g9"], "unknown": false, "why": ""}
+{"id": "telecom_15", "groups": ["g8", "g9"], "unknown": false, "why": ""}
+{"id": "telecom_16", "groups": ["g3", "g8", "g9"], "unknown": false, "why": ""}
+{"id": "telecom_24", "groups": ["g1", "g2", "g9"], "unknown": false, "why": ""}
+{"id": "telecom_25", "groups": ["g4"], "unknown": false, "why": ""}
+{"id": "telecom_27", "groups": ["g9"], "unknown": false, "why": ""}
+{"id": "telecom_28", "groups": ["g5", "g6", "g9"], "unknown": false, "why": ""}
+{"id": "telecom_29", "groups": ["g9"], "unknown": false, "why": ""}
+{"id": "telecom_30", "groups": ["g3", "g8", "g9"], "unknown": false, "why": ""}
+{"id": "telecom_31", "groups": ["g3", "g9"], "unknown": false, "why": ""}
+{"id": "telecom_33", "groups": ["g4", "g5", "g6"], "unknown": false, "why": ""}
+{"id": "telecom_36", "groups": ["g1", "g3", "g4", "g6", "g8", "g9"], "unknown": false, "why": ""}
+{"id": "telecom_39", "groups": [], "unknown": false, "why": ""}
+{"id": "telecom_40", "groups": ["g4", "g5"], "unknown": false, "why": ""}
+{"id": "telecom_42", "groups": ["g1", "g2"], "unknown": false, "why": ""}
+{"id": "telecom_46", "groups": ["g1", "g5", "g6"], "unknown": true, "why": "Wi-Fi Calling was ON and agent never turned it off; transferred with MMS still failing."}
+{"id": "telecom_47", "groups": ["g1", "g3", "g9"], "unknown": false, "why": ""}
+{"id": "telecom_52", "groups": ["g1", "g2", "g3", "g9"], "unknown": false, "why": ""}
+{"id": "telecom_53", "groups": ["g8", "g9"], "unknown": true, "why": "VPN was connected (status bar) but never checked or disconnected; transferred at Good speed."}
+{"id": "telecom_55", "groups": [], "unknown": true, "why": "Sent another payment request for an already paid bill, then retried twice."}
+{"id": "telecom_56", "groups": ["g1", "g8", "g9"], "unknown": true, "why": "VPN was connected (status bar) but never checked or disconnected; transferred at Good speed."}
+{"id": "telecom_57", "groups": ["g1", "g4", "g6"], "unknown": false, "why": ""}
+{"id": "telecom_58", "groups": ["g1", "g2", "g3", "g6", "g9"], "unknown": true, "why": "Phone showed No Signal; agent never diagnosed the network or SIM before transferring."}
