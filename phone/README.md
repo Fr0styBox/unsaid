@@ -24,6 +24,7 @@ python read_parts.py data/text3.pkl.gz data/parts3.npz
 | `more_jobs.py` | Do more different jobs help? | [E12](results/E12.md) |
 | `scale.py` | Who finds a rare failure first? (simulation) | [E8b](results/E8b.md) |
 | `bench_find.py`, `bench_name.py` | The benchmark against other techniques. `judges/` has the answers of the AI judges | [E15](results/E15.md) |
+| `ask_jev.py`, `bench_jev.py` | Jev as a rival, and as our reader | [E18](results/E18.md) |
 | `page_data.py` | Writes the phone numbers of the page (`--slots` adds the scale table) | |
 
 [E7](results/E7.md) is a test that failed. [E13](results/E13.md) is the legal case.

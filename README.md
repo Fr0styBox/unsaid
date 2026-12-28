@@ -24,9 +24,11 @@ The cheap tool was the obvious suspect. We took it back: 24 wrong answers became
 
 ## 100 alarms. How many are real?
 
-![Of 100 alarms, how many are real failures? Monitoring 40, AI text model 57, AI transformer 62, Unsaid 84.](docs/benchmark.png)
+![Of 100 alarms, how many are real failures? Monitoring 40, AI text model 57, AI transformer 62, Jev 83, Unsaid 90.](docs/benchmark.png)
 
-And on the legal AI, 24 answers were wrong. Monitoring found 3, Claude Haiku as a judge 5, Claude Sonnet as a judge 8, and **Unsaid 13**.
+**10 false alarms. The strongest AI reader alone has 17, and monitoring has 60.** Unsaid is our engine with [Jev](https://typesafe.ai) as its reader. The engine works without it too: 84 of 100, with no labels and on your own machine.
+
+On the legal AI, 24 answers were wrong. Monitoring found 3, Claude Sonnet as a judge 8, Jev with the whole contract 14, and **Unsaid 16**. [How we tested](phone/results/E18.md).
 
 ## 60 jobs, not 60 answers
 
@@ -112,7 +114,7 @@ A pilot takes 2 weeks. Bring 60 jobs and the logs of 2 versions. Legal AI teams 
 
 The demo uses recorded runs: our own small legal agent on 60 public NDAs (we ran the new version 4 times: 22, 24, 17 and 25 wrong, and the story uses the second pass), and public runs of phone support and coding agents. Next: free-text answers, live traffic, and a better answer for the user while he is still in the chat.
 
-Every test: [the engine](phone/results/E17.md), [versions](phone/results/E16.md), [single runs](phone/results/E15.md), [all results](phone/results). Run them yourself: [engine](engine/bench.py), [phone](phone/README.md), [versions](versions/README.md).
+Every test: [Jev and Unsaid](phone/results/E18.md), [the engine](phone/results/E17.md), [versions](phone/results/E16.md), [single runs](phone/results/E15.md), [all results](phone/results). Run them yourself: [engine](engine/bench.py), [phone](phone/README.md), [versions](versions/README.md).
 
 ## Licence
 
