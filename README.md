@@ -34,11 +34,11 @@ We tried every pair of our 4 recorded passes: 12 of 12 point to the instructions
 
 ![Wrong answers out of 60: before 14, after 24, undo the search tool 23, undo the instructions 16.](docs/cause.png)
 
-## 100 alarms. 92 are real.
+## 92 of 100 alarms are real failures
 
 ![Of 100 alarms, how many are real failures? Picked at random 33, heuristics 40, ModernBERT 62, Unsaid 92.](docs/benchmark.png)
 
-No labels, no GPU, no model call. The engine compares each run with 15 others of the same job, 3 by the same model and 12 by 3 other models. It scores 50,000 runs in 5 seconds on 1 CPU core.
+The engine compares each run with 15 others of the same job, 3 by the same model and 12 by 3 other models. It scores 50,000 runs in 5 seconds on 1 CPU core.
 
 | 2,196 public runs of retail and airline agents | Real, of 100 alarms | Time for 50,000 runs | API cost | Needs |
 |---|---|---|---|---|
@@ -61,7 +61,7 @@ python unsaid.py --old old.jsonl --fingerprint old.prints   # then delete old.js
 python unsaid.py --old old.prints --new new.jsonl --undo "prompt=undo_prompt.jsonl"
 ```
 
-222 KB of logs become 5 KB of salted hashes and step counts. The verdict is the same with and without the logs, and [the test](test_unsaid.py) checks this. There is no model call and no text at rest. Jev is optional: it sends text to an API, so leave it off for client data.
+222 KB of logs become 5 KB of salted hashes and step counts. The verdict is the same with and without the logs, and [the test](test_unsaid.py) checks this. Jev is optional: it sends text to an API, so leave it off for client data.
 
 ## 60 jobs, not 60 answers
 
