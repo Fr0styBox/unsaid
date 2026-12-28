@@ -8,6 +8,16 @@ You ship new prompts, tools and models every week. When software fails, it crash
 
 ![One of 15 changed answers. The old version found the duty to give notice in clause 36. The new version says that the NDA has no such duty.](docs/changed-answers.png)
 
+## 60 jobs, not 60 answers
+
+Keep a fixed set of jobs for your AI, each with a contract and a question. A normal legal test set needs a lawyer to write every right answer. This one needs only the jobs, because your old version is the reference.
+
+1. After each update, run the same jobs on the old and the new version.
+2. Unsaid compares what each version did, and groups what changed.
+3. Take back 1 change at a time. Unsaid names the change that did it.
+
+You get the cause, not only a lower score. When a client complains, add 1 job of that type, so the set grows with your product. Start with the 60 public contracts in this repository, then add your own.
+
 ## The engine: 14 signals, no words
 
 A strong model reads what your AI *said*. Unsaid looks at what it *did*. It compares each run with 6 other runs of the same job, from your old versions or from repeats, and measures 14 differences. Did the others end the same way? What did most of them change that this one did not?
@@ -18,7 +28,7 @@ A real run. The agent fixed 3 things and stopped, with no error. All 6 other run
 
 ![The engine: logs, fingerprints, compare with 6 other runs, 14 signals, risk, your team. The answers of the team teach the 14 signals.](docs/engine.png)
 
-**It never sees a word, a tool name or your product.** So it works on a new product on day 1, without labels, and then it learns from what your team confirms.
+**It never sees a word, a tool name or your product.** On day 1 it needs only 2 of the signals and no labels. Then your team confirms flags, and it learns to use all 14.
 
 | Its top flags are really silent failures | Random pick | **Day 1, no labels** | **After 200 confirmed runs** | All runs confirmed |
 |---|---|---|---|---|
@@ -61,7 +71,7 @@ A text model that learned on other products is close to a coin toss on a new one
 | Wrong legal answers found, of 24 | 3 | 8 | **13** |
 
 - **No answer key and no AI judge.** Right results repeat across versions more often than wrong ones, and 3 versions are enough to start.
-- **Less to read.** On phone support, QA can skip 85% of the runs, and 99% of those are right.
+- **Less to read.** On phone support, QA can skip 85% of the finished runs, and 99% of those are right.
 - **Small on purpose.** We also tested a transformer with 149 million parameters. It added nothing to our small models.
 
 ## Try it
@@ -96,7 +106,7 @@ With your own logs:
 python unsaid.py --old old.jsonl --new new.jsonl --undo "prompt=undo_prompt.jsonl" --undo "model=undo_model.jsonl"
 ```
 
-One line for each tool call: `{"job": "J001", "tool": "find", "args": ["notice"], "out": "..."}`. The line with the tool `answer` holds the final answer as a short label, such as yes, no or a category.
+The tool ranks the changed answers with the engine, highest risk first. One line for each tool call: `{"job": "J001", "tool": "find", "args": ["notice"], "out": "..."}`. The line with the tool `answer` holds the final answer as a short label, such as yes, no or a category.
 
 ## Data and next steps
 
