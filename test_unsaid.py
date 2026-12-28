@@ -36,4 +36,32 @@ assert check(R + "before.jsonl", R + "after_2.jsonl", undo, also=[R + "after_1.j
 from unsaid import watch
 seen, groups = watch(R + "before.jsonl", R + "after_2.jsonl", wait=0); assert seen == 60 and sorted(map(len, groups.values())) == [2, 13]
 assert watch(R + "before.jsonl", log("not a run", say("J000", ["yes"]), say("new", ["x"])), wait=0)[0] == 2
+# finds the suspects itself, tests each one, and never blames the wrong one
+from unsaid import experiments
+import shlex, sys
+box = lambda: tempfile.mkdtemp(); me = shlex.quote(sys.executable.replace("\\", "/")); play = me + " nda_agent/replay.py {setup} {out}"
+again, found = experiments("nda_agent/old.json", "nda_agent/new.json", play, box()); assert [n for n, _ in found] == ["search", "instructions"]
+r = check(R + "before.jsonl", R + "after_2.jsonl", found, again=again); assert (r["luck"], [u["came_back"] for u in r["undo"]], r["guilty"]) == (5, [6, 11], "instructions")
+all_ = [check(R + "before.jsonl", R + f"after_{i}.jsonl", found, again=R + f"after_{k}.jsonl") for i in (1, 2, 3, 4) for k in (1, 2, 3, 4) if i != k]
+assert [r["guilty"] for r in all_].count("instructions") == 6 and [r["guilty"] for r in all_].count(None) == 6 and all(r["hint"] == "instructions" for r in all_)
+assert check(R + "before.jsonl", R + "after_2.jsonl", found, again=found[1][1])["guilty"] is None                  # luck brings back as much: no verdict
+def fails(text, *args):
+    try: experiments(*args, box()); raise AssertionError(text)
+    except SystemExit as e: assert text in str(e)
+fails("Nothing in the setup changed", "nda_agent/new.json", "nda_agent/new.json", play); fails("your command stopped", "nda_agent/old.json", "nda_agent/new.json", me + " -c 'raise SystemExit(1)'"); fails("Cannot start", "nda_agent/old.json", "nda_agent/new.json", "no-such-program")
+# a small agent that really runs: 3 changes, and only the model breaks it
+d = box(); w = lambda n, x: (open(os.path.join(d, n), "w").write(x), os.path.join(d, n).replace("\\", "/"))[1]
+agent = w("agent.py", '''import json, sys
+s = json.load(open(sys.argv[1]))
+with open(sys.argv[2], "w") as f:
+    for i in range(20): print(json.dumps(dict(job=f"J{i}", tool="answer", args=["no" if s["model"] == "small" and i % 2 else "yes"])), file=f)
+''')
+old, new = w("old.json", '{"model": "big", "prompt": "v1"}'), w("new.json", '{"model": "small", "prompt": "v2", "tone": "warm"}'); live = [os.path.join(d, x) for x in ("old.jsonl", "new.jsonl")]
+import subprocess
+for s_, o in zip((old, new), live): subprocess.run([sys.executable, agent, s_, o], check=True)
+again, found = experiments(old, new, f"{me} {shlex.quote(agent)} {{setup}} {{out}}", box()); r = check(*live, found, again=again)
+assert [n for n, _ in found] == ["model", "prompt", "tone"] and (r["changed"], r["luck"], r["guilty"]) == (10, 0, "model")
+# after an alarm, watch mode starts the tests by itself, 1 time, with every job in the log
+calls = []; watch(R + "before.jsonl", R + "after_2.jsonl", wait=0, find=calls.append); assert len(calls) == 1 and len({json.loads(x)["job"] for x in calls[0]}) == 60
+calls = []; watch(R + "before.jsonl", R + "before.jsonl", wait=0, find=calls.append); assert not calls
 print("ok")

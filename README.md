@@ -22,6 +22,16 @@ Unsaid compared 60 jobs and found 15 changed answers. 13 of them are 1 problem: 
 
 The cheap tool was the obvious suspect. We took it back: still 23 wrong answers, and the AI still made only 4.3 tool calls per job. The tool was innocent. Then we took back "be quick": 16 wrong answers, and 9.4 tool calls per job, almost the 9.7 from before the update. **That was the cause.**
 
+Is it luck? Unsaid also runs the new version again and changes nothing. A change must beat that run too.
+
+| Of the 15 changed answers | Come back |
+|---|---|
+| Change nothing, run again | 5 |
+| Undo the search tool | 6 |
+| Undo the instructions | **11** |
+
+We tried every pair of our 4 recorded passes: 12 of 12 point to the instructions, 6 with a clear verdict and 6 with "not clear yet, look here first". It blamed the wrong change 0 times. [Test](phone/results/E22.md).
+
 ![Wrong answers out of 60: before 14, after 24, undo the search tool 23, undo the instructions 16.](docs/cause.png)
 
 ## 100 alarms. 92 are real.
@@ -60,14 +70,16 @@ A normal test set needs an expert to write every right answer. This one needs on
 1. **Run.** After each update, you run the same jobs on the old and the new version.
 2. **Compare.** Unsaid reads the logs and compares what each version did.
 3. **Group.** 13 changed answers become 1 problem, not 13 tickets.
-4. **Undo.** You take back 1 change at a time: the prompt, a tool, the model. Unsaid names the change that did it.
+4. **Undo.** Unsaid compares the old and the new setup. Each difference is a suspect: the prompt, a tool, the model. It takes back 1 at a time, runs your command, and names the change that did it. You approve the fix.
 5. **Learn.** Your team confirms or rejects a flag, and the engine gets better at your product.
 
 **Then it stays on, 24/7.** Watch mode reviews each run in the moment that it finishes, and raises an alarm when 3 jobs break in the same way:
 
 ```bash
-python unsaid.py --old old.jsonl --watch live.jsonl
+python unsaid.py --old old.jsonl --watch live.jsonl --setup old.json new.json --run "python agent.py {setup} {out}"
 ```
+
+When each job has finished once, it looks for the cause by itself.
 
 [![A night with Unsaid: 3 AI products on a time line, an inbox, and the cause of the alarm](docs/night.png)](https://sudarsh3301.github.io/unsaid/night.html)
 
@@ -121,17 +133,26 @@ python unsaid.py --demo
 ```
 
 ```text
+Replay: recorded runs stand in for the agent.
+2 suspects: search, instructions
+...
 60 jobs. 15 answers changed. Tool calls for each job: 9.7 -> 5.5.
 Wrong answers: 14 -> 24.
 ...
+Change nothing, run again: 5 of 15 answers come back by luck
+Undo search: 6 of 15 answers come back, 23 wrong, 4.3 tool calls for each job
+Undo instructions: 11 of 15 answers come back, 16 wrong, 9.4 tool calls for each job
+
 Verdict: take back the instructions.
 ```
 
-With your own logs:
+With your own agent:
 
 ```bash
-python unsaid.py --old old.jsonl --new new.jsonl --undo "prompt=undo_prompt.jsonl" --undo "model=undo_model.jsonl"
+python unsaid.py --old old.jsonl --new new.jsonl --setup old.json new.json --run "python agent.py {setup} {out}"
 ```
+
+A setup is a short list of what your product runs with: `{"model": "...", "prompt": "v2.md"}` ([example](nda_agent/new.json)). Your command reads it, does every job, and writes the log to `{out}`. Run it in a sandbox, where your tools cannot reach real customers, and keep keys out of the setup. Do you have the undo logs already? Use `--undo "prompt=undo_prompt.jsonl"`.
 
 The tool ranks the changed answers with the engine, highest risk first. Did another model do the same jobs? Add its log with `--also other.jsonl`, and the ranking gets better. One line for each tool call: `{"job": "J001", "tool": "find", "args": ["notice"], "out": "..."}`. The line with the tool `answer` holds the final answer as a short label, such as yes, no or a category.
 

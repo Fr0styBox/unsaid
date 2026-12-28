@@ -1,10 +1,10 @@
 """The tools of the NDA agent. Every call is logged: that log is the trace.
 nda.py RUN JOB open | find "words" | read N | answer yes|no|silent CLAUSE "note to the lawyer"
-A RUN name that starts with "new" uses the new search tool (2 short hits). Any other name uses the old one (6 full clauses).
+SEARCH=short, or a RUN name that starts with "new", uses the new search tool (2 short hits). Any other name uses the old one (6 full clauses).
 The log goes to runs/RUN.jsonl"""
 import json, math, os, re, sys
 from collections import Counter
-W = os.path.dirname(os.path.abspath(__file__)); run, job, tool, *a = sys.argv[1:]; J = json.load(open(f"{W}/jobs.json"))[job]; C = J["clauses"]; new = run.startswith("new")
+W = os.path.dirname(os.path.abspath(__file__)); run, job, tool, *a = sys.argv[1:]; J = json.load(open(f"{W}/jobs.json"))[job]; C = J["clauses"]; new = os.environ.get("SEARCH", "short" if run.startswith("new") else "full") == "short"
 words = lambda t: re.findall(r"[a-z]{3,}", t.lower())
 def find(q):
     T = [Counter(words(c)) for c in C]; n = len(C); avg = sum(map(lambda t: sum(t.values()), T)) / n; s = []
