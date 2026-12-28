@@ -1,20 +1,32 @@
 # Unsaid
 
-**Your AI got an update. No errors, no complaints. What broke, and which change did it?**
+**The QA department for companies that sell legal AI.**
 
-When software fails, it crashes. When AI fails, it still sounds smart. Unsaid is QA for everything you build with AI: agents, workflows, and the prompts, tools and models inside them. After each change it finds the failures that nobody reports, and shows which change caused them.
+You ship new prompts, tools and models every week. When software fails, it crashes. When AI fails, it still sounds smart, so your dashboards stay green and your client finds out first. Unsaid reads every run, finds what broke after each update, and shows which change did it.
 
 **[Open the live demo](https://sudarsh3301.github.io/unsaid/)**
 
 ![One of 15 changed answers. The old version found the duty to give notice in clause 36. The new version says that the NDA has no such duty.](docs/changed-answers.png)
 
-## What it does
+## Why it can be your QA department
+
+| | A QA person | A strong AI model as judge | **Unsaid** |
+|---|---|---|---|
+| **Scale:** reads 50,000 runs | 50 a day | yes | **about 30 seconds, 1 processor core** |
+| **Cost** for these 50,000 runs | a salary | $864 (Claude Sonnet) | **almost nothing: a 2 MB model on your own machine** |
+| **Works on any product** | after training | yes | **5 products, 27,000 runs, about 50 agent versions** |
+
+- **Scale.** With 50,000 runs a day it finds a new failure in 1 day, in a simulation. A person needs about 6.
+- **Any product.** The same idea works on legal AI, phone support, a web shop, an airline and coding agents.
+- **Cheap.** A 2 MB model reads every run. You pay only for your own test runs.
+
+## What the department does
 
 1. **Finds.** It reads the logs of the same jobs on the old and the new version, and compares what each one did.
 2. **Groups.** 13 of 15 changed answers become 1 problem, not 13 tickets.
 3. **Shows the cause.** You rerun the jobs with one change taken back: the prompt, a tool, the model. The change that brings the old answers back is the guilty one.
 4. **Learns.** You confirm a new kind of failure once. After 10 cases it finds 60% of the next ones ([phone support test](phone/results/E10.md)).
-5. **Forgets.** It keeps counts, not text. 912 runs became 21 KB.
+5. **Forgets.** Law firms ask for zero data retention. It keeps counts, not text: 912 runs became 21 KB.
 
 ## What it found
 
@@ -34,7 +46,7 @@ When software fails, it crashes. When AI fails, it still sounds smart. Unsaid is
 
 - **No answer key and no AI judge.** Right results repeat across versions more often than wrong ones, and 3 versions are enough to start.
 - **Less to read.** On phone support, QA can skip 85% of the runs, and 99% of those are right.
-- **Small.** The model that names a problem is 2 MB and reads 1,500 runs a second on 1 processor core. A transformer with 149 million parameters did not do better.
+- **Small on purpose.** We also tested a transformer with 149 million parameters. It did not do better than our 2 MB.
 
 ## Try it
 
