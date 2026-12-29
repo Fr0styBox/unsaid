@@ -111,7 +111,7 @@ A real run. The agent fixed 3 things and stopped, with no error. All 6 other run
 
 ![The engine: logs, fingerprints, compare with 6 other runs, 14 signals, risk, your team. The answers of the team teach the 14 signals.](docs/engine.png)
 
-**It never sees a word, a tool name or your product.** On day 1 it needs only 2 of the signals and no labels. Then your team confirms flags, and it learns to use all 14.
+**It never sees a word, a tool name or your product.** It works on day 1 with no labels, and each run that your team confirms makes it sharper.
 
 | Precision on the top 10%, in % | Base rate | **Day 1, no labels** | **After 200 confirmed runs** | All runs confirmed |
 |---|---|---|---|---|
