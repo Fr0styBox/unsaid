@@ -6,6 +6,8 @@
 
 Unsaid is the 24/7 QA department for companies that ship AI products. After every update, it shows what broke and which change did it. It is for the engineer who must explain why an answer changed. Legal AI is first, then support, shopping and coding agents.
 
+**[Try it in your browser](https://sudarsh3301.github.io/unsaid/try.html)**: no install, and your logs stay on your device.
+
 ```bash
 git clone https://github.com/Sudarsh3301/unsaid
 cd unsaid
@@ -168,6 +170,8 @@ Undo instructions: 11 of 15 answers come back, 16 wrong, 9.4 tool calls for each
 
 Verdict: take back the instructions.
 ```
+
+Add `--html report.html` to get the result as 1 file for your team. It opens without a network and contains answers from your logs.
 
 **In Claude Code.** Install the skill, open the project of your agent, and type "test my last update with Unsaid":
 
