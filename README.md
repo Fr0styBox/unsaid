@@ -46,7 +46,7 @@ We tried every pair of our 4 recorded passes: 12 of 12 point to the instructions
 
 ![Of 100 alarms, how many are real failures? Picked at random 33, heuristics 40, ModernBERT 62, Unsaid 92.](docs/benchmark.png)
 
-The engine compares each run with 15 others of the same job, 3 by the same model and 12 by 3 other models. It scores 50,000 runs in 5 seconds on 1 CPU core.
+The engine compares each run with 15 others of the same job, 3 by the same model and 12 by 3 other models. It scores 50,000 runs in 5 seconds on 1 CPU core. The command itself gives the same 92 on these runs: [test](phone/results/E23.md).
 
 | 2,196 public runs of retail and airline agents | Real, of 100 alarms | Time for 50,000 runs | API cost | Needs |
 |---|---|---|---|---|
@@ -76,10 +76,10 @@ python unsaid.py --old old.prints --new new.jsonl --undo "prompt=undo_prompt.jso
 A normal test set needs an expert to write every right answer. This one needs only the jobs, because your old version is the reference.
 
 1. **Run.** After each update, you run the same jobs on the old and the new version.
-2. **Compare.** Unsaid reads the logs and compares what each version did.
+2. **Compare.** Unsaid reads the logs and compares what each version said and did. A refund of 999,999 in place of 10 is a change, also when the answer is still "done".
 3. **Group.** 13 changed answers become 1 problem, not 13 tickets.
 4. **Undo.** Unsaid compares the old and the new setup. Each difference is a suspect: the prompt, a tool, the model. It takes back 1 at a time, runs your command, and names the change that did it. You approve the fix.
-5. **Learn.** Your team confirms or rejects a flag, and the engine gets better at your product.
+5. **Learn.** Your team confirms or rejects a flag with `--wrong J003 --right J005`. Unsaid saves 14 numbers for each run, and no text. From 200 confirmed runs on, it ranks with what your team taught it (this step needs `pip install scikit-learn`).
 
 **Then it stays on, 24/7.** Watch mode reviews each run in the moment that it finishes, and raises an alarm when 3 jobs break in the same way:
 
@@ -119,6 +119,19 @@ A real run. The agent fixed 3 things and stopped, with no error. All 6 other run
 | Coding agents | 40 | **84** | **95** | 97 |
 | Web shop | 26 | **91** | **92** | 92 |
 
+## Who needs this
+
+Any team that ships an AI product and changes a prompt, a tool or a model.
+
+- **The gap:** 87% of AI teams run evals. Only 12% are very confident that they can catch a quality drop in production ([LangChain](https://langchain.com/state-of-agent-engineering), 1,106 people, 2026).
+- **The size:** 130,000 developers use 1 open-source eval tool each month ([Promptfoo](https://promptfoo.dev/blog/promptfoo-joining-openai), March 2026).
+- **The money:** Gartner expects half of all GenAI deployments to invest in LLM observability by 2028, up from 15% in 2026 ([release](https://prwire.com.au/pr/127706/gartner-predicts-explainable-ai-will-drive-llm-observability-investments-to-50-for-secure-genai-deployment-by-2028)). Braintrust raised [$80M](https://www.braintrust.dev/blog/announcing-series-b) in February 2026.
+- **The start:** legal AI, where a wrong answer costs most and logs often cannot stay. 1 tracker lists [197 startups](https://newmarketpitch.com/blogs/news/legal-ai-top-startups-fundraising).
+
+The engineer who must explain the change uses it. The head of engineering buys it.
+
+**Do you use LangSmith or Promptfoo?** Keep them: they score free text with the judges and rules that you write. Unsaid answers the next question: which change broke it? [Shadow](https://github.com/manav8498/Shadow) traces a regression to a change in a pull request. Unsaid stays on after the release, checks each verdict against luck, and works when the logs are deleted.
+
 ## More results
 
 **5 products, 27,000 runs, about 50 agent versions.** Legal AI, phone support, web shop, airline and coding agents.
@@ -154,15 +167,15 @@ Undo instructions: 11 of 15 answers come back, 16 wrong, 9.4 tool calls for each
 Verdict: take back the instructions.
 ```
 
-**With your own agent.** It must end each job with a short answer: yes or no, a category, or an action. Free text is next. You write the 2 setup files and the command that runs your agent:
+**With your own agent.** It must end each job with a short answer: yes or no, a category, or "done". Name the tools that change something with `--actions refund,send_email`, and Unsaid compares those actions too. Free text is next. You write the 2 setup files and the command that runs your agent:
 
 ```bash
 python unsaid.py --old old.jsonl --new new.jsonl --setup old.json new.json --run "python agent.py {setup} {out}"
 ```
 
-A setup is a short list of what your product runs with: `{"model": "...", "prompt": "v2.md"}` ([example](nda_agent/new.json)). Your command reads it, does every job, and writes the log to `{out}`. Run it in a sandbox, where your tools cannot reach real customers, and keep keys out of the setup. Do you have the undo logs already? Use `--undo "prompt=undo_prompt.jsonl"`.
+A setup is a short list of what your product runs with: `{"model": "...", "prompt": "v2.md"}` ([example](nda_agent/new.json)). Your command reads it, does every job, and writes the log to `{out}`. Run it in a sandbox, where your tools cannot reach real customers, and keep keys out of the setup. Add `--repeats 3` to run each test 3 times: luck then has almost no chance to blame the wrong change. Do you have the undo logs already? Use `--undo "prompt=undo_prompt.jsonl"`.
 
-The tool ranks the changed answers with the engine, highest risk first. Did another model do the same jobs? Add its log with `--also other.jsonl`, and the ranking gets better. One line for each tool call: `{"job": "J001", "tool": "find", "args": ["notice"], "out": "..."}`. The line with the tool `answer` holds the final answer as a short label, such as yes, no or a category.
+The tool ranks the changed answers with the engine, highest risk first. Did another model do the same jobs? Add its log with `--also other.jsonl`, and the ranking gets better. One line for each tool call: `{"job": "J001", "tool": "find", "args": ["notice"], "out": "..."}`. A tool call that failed has `"error": true`. The line with the tool `answer` holds the final answer as a short label, such as yes, no or a category.
 
 ## Data and next steps
 

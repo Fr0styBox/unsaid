@@ -28,6 +28,7 @@ python read_parts.py data/text3.pkl.gz data/parts3.npz
 | `../test_unsaid.py` | Does it blame the right change? | [E22](results/E22.md) |
 | `night_data.py` | Writes the data of the control room, [night.html](../docs/night.html) | |
 | `more_agents.py` | Do runs of other models help? | [E21](results/E21.md) |
+| `bench_command.py` | Does the command reach the same number? | [E23](results/E23.md) |
 | `page_data.py` | Writes the phone numbers of the page (`--slots` adds the scale table) | |
 
 [E7](results/E7.md) is a test that failed. [E13](results/E13.md) is the legal case.

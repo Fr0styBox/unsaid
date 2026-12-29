@@ -73,4 +73,25 @@ assert all(r["together"] is None for r in all_)                                 
 # after an alarm, watch mode starts the tests by itself, 1 time, with every job in the log
 calls = []; watch(R + "before.jsonl", R + "after_2.jsonl", wait=0, find=calls.append); assert len(calls) == 1 and len({json.loads(x)["job"] for x in calls[0]}) == 60
 calls = []; watch(R + "before.jsonl", R + "before.jsonl", wait=0, find=calls.append); assert not calls
+# actions: the same answer with a wrong refund is a change, the same refund 2 times is not 1 refund, and a refund that failed is no refund
+import unsaid
+def did(*refunds, **more): return log(*[x for j, v in enumerate(refunds) for x in [*(dict(job=f"T{j}", tool="refund", args=a, **more) for a in v), say(f"T{j}", ["done"])]])
+ten, big = [{"amount": 10}], [{"amount": 999999}]; o, n = did(*[ten] * 4), did(*[big] * 3, ten * 2); assert check(o, n, [])["changed"] == 0
+unsaid.ACTIONS.add("refund"); r = check(o, n, [("x", o)], again=n); assert (r["changed"], r["guilty"], sorted(r["groups"])) == (4, "x", ["the same answer, but an extra refund", "the same answer, but refund with other values"])
+assert check(did(ten), did(ten, error=True), [])["changed"] == 1 and "999999" not in json.dumps(lessons(r))
+f = log(); fingerprint(o, f, S); assert "10" not in [x["did"] for x in map(json.loads, open(f))][0][0].split() and {k: len(v) for k, v in check(f, n, [], salt=S)["groups"].items()} == {k: len(v) for k, v in r["groups"].items()}
+assert sorted(map(len, watch(o, n, wait=0)[1].values())) == [1, 3]; unsaid.ACTIONS.clear()
+# learning: 14 numbers for each confirmed run, no text. The ranking uses them from 200 on
+home = os.getcwd(); old, new = (os.path.abspath(R + x) for x in ("before.jsonl", "after_2.jsonl")); os.chdir(box())
+r = check(old, new, []); unsaid.confirm(r, ["J003"], ["J005"]); raw = open(unsaid.LEARNED).read(); assert "J003" not in raw and len(json.loads(raw.split("\n")[0])["signals"]) == 14 and unsaid.ranker() is risk
+try: import sklearn
+except ImportError: print("scikit-learn is missing: the learned ranking is not tested")
+else: open(unsaid.LEARNED, "w").writelines(json.dumps(dict(signals=r["signals"](j), wrong=int(r["risk"][j] == 0))) + "\n" for _ in range(4) for j in r["risk"]); q = check(old, new, [])["risk"]; assert q["J003"] < .5 < q["J000"]   # taught the opposite: it follows the team
+os.chdir(home)
+# noise: with nothing to find, 3 suspects and 20 jobs, it names one in less than 5 of 100 tries (3 repeats: never)
+import random
+def noise(repeats):
+    g = random.Random(1); one = lambda: log(*(say(str(j), ["no" if g.random() < .2 else "yes"]) for j in range(20))); many = lambda: [one() for _ in range(repeats)]
+    return sum(check(one(), one(), [(n, many()) for n in "abc"], again=many())["guilty"] is not None for _ in range(100))
+assert noise(1) < 5 and noise(3) == 0
 print("ok")
