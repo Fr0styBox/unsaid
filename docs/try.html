@@ -263,7 +263,8 @@ function live() {
     button.textContent = 'Run it live';
     $('#line').textContent = line; $('#ask').hidden = true; actions = [];
     show(r); last = 'focus';
-    status(`Same result, computed on your device in ${((performance.now() - t) / 1000).toFixed(1)} seconds.`);
+    const sec = (performance.now() - t) / 1000;
+    status(`Same result, computed on your device in ${sec < .1 ? 'less than 0.1' : sec.toFixed(1)} seconds.`);
   });
 
   async function compare() {
