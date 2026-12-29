@@ -10,6 +10,7 @@
 
 A log has one line for each tool call: {"job": "J001", "tool": "find", "args": [...], "out": "..."}. The line with tool "answer" holds the answer in args[0].
 --actions refund,send_email names the tools that change something. Then a wrong refund counts as a change, also if the answer is still "done".
+--again new2.jsonl is the new version, run again with nothing changed: what comes back by luck?
 Add --also other.jsonl for the same jobs done by another agent or model: the ranking gets better.
 A setup is a JSON list of what your product runs with: {"prompt": "v2.md", "model": "..."}. No keys or passwords in it. Run the command where your tools cannot reach real customers.
 An undo log is the new version with one change taken back. No answer key is needed. With a key, wrong answers are counted too."""
@@ -183,7 +184,7 @@ def lessons(r):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--old"); p.add_argument("--new"); p.add_argument("--undo", action="append", default=[], metavar="NAME=LOG"); p.add_argument("--also", action="append", default=[], metavar="LOG"); p.add_argument("--key"); p.add_argument("--save"); p.add_argument("--actions", default="", metavar="TOOLS"); p.add_argument("--wrong", default="", metavar="JOBS"); p.add_argument("--right", default="", metavar="JOBS"); p.add_argument("--repeats", type=int, default=1, metavar="N"); p.add_argument("--setup", nargs=2, metavar=("OLD", "NEW")); p.add_argument("--run", metavar="COMMAND"); p.add_argument("--watch", metavar="LIVE_LOG"); p.add_argument("--fingerprint", metavar="OUT"); p.add_argument("--demo", action="store_true"); a = p.parse_args(); jobs = lambda v: [x.strip() for x in v.split(",") if x.strip()]; ACTIONS.update(jobs(a.actions))
+    p.add_argument("--old"); p.add_argument("--new"); p.add_argument("--undo", action="append", default=[], metavar="NAME=LOG"); p.add_argument("--also", action="append", default=[], metavar="LOG"); p.add_argument("--again", action="append", default=[], metavar="LOG"); p.add_argument("--key"); p.add_argument("--save"); p.add_argument("--actions", default="", metavar="TOOLS"); p.add_argument("--wrong", default="", metavar="JOBS"); p.add_argument("--right", default="", metavar="JOBS"); p.add_argument("--repeats", type=int, default=1, metavar="N"); p.add_argument("--setup", nargs=2, metavar=("OLD", "NEW")); p.add_argument("--run", metavar="COMMAND"); p.add_argument("--watch", metavar="LIVE_LOG"); p.add_argument("--fingerprint", metavar="OUT"); p.add_argument("--demo", action="store_true"); a = p.parse_args(); jobs = lambda v: [x.strip() for x in v.split(",") if x.strip()]; ACTIONS.update(jobs(a.actions))
     if a.demo:
         d = os.path.join(HERE, "nda_agent", "runs", "").replace("\\", "/"); a.old, a.new, a.key = d + "before.jsonl", d + "after_2.jsonl", HERE + "/nda_agent/key.json"; w = HERE.replace("\\", "/") + "/nda_agent/"; a.setup = [w + "old.json", w + "new.json"]; a.run = shlex.join([sys.executable.replace("\\", "/"), w + "replay.py", "{setup}", "{out}"]); print("Replay: recorded runs stand in for the agent.")
     if a.fingerprint and a.old: fingerprint(a.old, a.fingerprint, salt(new=True)); print(f"Saved {a.fingerprint}: salted hashes, tool names and step counts, no text. You can delete {a.old}. Keep unsaid.salt private."); sys.exit()
@@ -196,7 +197,7 @@ def main():
         except KeyboardInterrupt: sys.exit()
     if not (a.old and a.new): p.error("give --old and --new, or --demo")
     if any("=" not in u for u in a.undo): p.error("--undo needs NAME=LOG")
-    again, undo = experiments(*a.setup, a.run, tmp, max(1, a.repeats)) if a.setup else (None, [u.split("=", 1) for u in a.undo])
+    again, undo = experiments(*a.setup, a.run, tmp, max(1, a.repeats)) if a.setup else (a.again, [u.split("=", 1) for u in a.undo])
     r = check(a.old, a.new, undo, load(a.key) if a.key else None, salt() if a.old.endswith(".prints") else None, a.also, again); print(); report(r)
     if not (ACTIONS or a.demo): print("\nDoes one of your tools change something, such as a refund or an email? Add --actions NAME. Then a wrong action counts too.")
     if a.wrong or a.right: confirm(r, jobs(a.wrong), jobs(a.right))

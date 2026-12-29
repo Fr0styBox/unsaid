@@ -167,13 +167,30 @@ Undo instructions: 11 of 15 answers come back, 16 wrong, 9.4 tool calls for each
 Verdict: take back the instructions.
 ```
 
+**In Claude Code.** Install the skill, open the project of your agent, and type "test my last update with Unsaid":
+
+```text
+/plugin marketplace add Sudarsh3301/unsaid
+/plugin install unsaid@unsaid
+```
+
+Claude finds your last change, runs the old and the new version in a sandbox, asks before a run that costs money, and tells you what broke and which change did it. In our test on a small support agent with 3 changes at once, it found the 1 bad change and all 6 wrong refunds.
+
+**From [Harbor](https://github.com/harbor-framework/harbor).** Unsaid reads Harbor job folders: the verifier reward is the answer, and the ATIF 1.x tool calls are the behaviour. Tested on public Terminal-Bench 2.0 runs. Agents change between identical runs, so use more than 1 attempt (`-k 5`):
+
+```bash
+python adapters/harbor.py jobs/old old        # writes old.1.jsonl, old.2.jsonl ... 1 log for each attempt
+python adapters/harbor.py jobs/new new
+python unsaid.py --old old.1.jsonl --new new.1.jsonl --again new.2.jsonl --undo "prompt=undo.1.jsonl"
+```
+
 **With your own agent.** It must end each job with a short answer: yes or no, a category, or "done". Name the tools that change something with `--actions refund,send_email`, and Unsaid compares those actions too. Free text is next. You write the 2 setup files and the command that runs your agent:
 
 ```bash
 python unsaid.py --old old.jsonl --new new.jsonl --setup old.json new.json --run "python agent.py {setup} {out}"
 ```
 
-A setup is a short list of what your product runs with: `{"model": "...", "prompt": "v2.md"}` ([example](nda_agent/new.json)). Your command reads it, does every job, and writes the log to `{out}`. Run it in a sandbox, where your tools cannot reach real customers, and keep keys out of the setup. Add `--repeats 3` to run each test 3 times: luck then has almost no chance to blame the wrong change. Do you have the undo logs already? Use `--undo "prompt=undo_prompt.jsonl"`.
+A setup is a short list of what your product runs with: `{"model": "...", "prompt": "v2.md"}` ([example](nda_agent/new.json)). Your command reads it, does every job, and writes the log to `{out}`. Run it in a sandbox, where your tools cannot reach real customers, and keep keys out of the setup. Add `--repeats 3` to run each test 3 times: luck then has almost no chance to blame the wrong change. Do you have the undo logs already? Use `--undo "prompt=undo_prompt.jsonl"`, and `--again new2.jsonl` for the luck check.
 
 The tool ranks the changed answers with the engine, highest risk first. Did another model do the same jobs? Add its log with `--also other.jsonl`, and the ranking gets better. One line for each tool call: `{"job": "J001", "tool": "find", "args": ["notice"], "out": "..."}`. A tool call that failed has `"error": true`. The line with the tool `answer` holds the final answer as a short label, such as yes, no or a category.
 
