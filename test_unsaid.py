@@ -61,6 +61,15 @@ import subprocess
 for s_, o in zip((old, new), live): subprocess.run([sys.executable, agent, s_, o], check=True)
 again, found = experiments(old, new, f"{me} {shlex.quote(agent)} {{setup}} {{out}}", box()); r = check(*live, found, again=again)
 assert [n for n, _ in found] == ["model", "prompt", "tone"] and (r["changed"], r["luck"], r["guilty"]) == (10, 0, "model")
+# 2 changes that only fail together: name both. If each one repairs other jobs, do not
+def two(blocked):
+    d = box(); f = os.path.join(d, "a.py").replace("\\", "/"); p = lambda n: os.path.join(d, n).replace("\\", "/")
+    open(f, "w").write("import json, sys\ns = json.load(open(sys.argv[1])); a, b = s['a'], s['b']\nwith open(sys.argv[2], 'w') as o:\n    for i in range(12): print(json.dumps(dict(job=f'T{i}', tool='answer', args=['blocked' if " + blocked + " else 'done'])), file=o)\n")
+    for n, s in ("old", {"a": 0, "b": 0}), ("new", {"a": 1, "b": 1}): json.dump(s, open(p(n + ".json"), "w")); subprocess.run([sys.executable, f, p(n + ".json"), p(n + ".jsonl")], check=True)
+    again, found = experiments(p("old.json"), p("new.json"), f"{me} {shlex.quote(f)} {{setup}} {{out}}", box()); return check(p("old.jsonl"), p("new.jsonl"), found, again=again)
+r = two("a and b and i < 6"); assert (r["guilty"], r["together"]) == (None, ["a", "b"])
+r = two("(a and i < 3) or (b and 3 <= i < 6)"); assert (r["guilty"], r["together"]) == (None, None)
+assert all(r["together"] is None for r in all_)                                                                    # the 12 recorded tries: no false pair
 # after an alarm, watch mode starts the tests by itself, 1 time, with every job in the log
 calls = []; watch(R + "before.jsonl", R + "after_2.jsonl", wait=0, find=calls.append); assert len(calls) == 1 and len({json.loads(x)["job"] for x in calls[0]}) == 60
 calls = []; watch(R + "before.jsonl", R + "before.jsonl", wait=0, find=calls.append); assert not calls

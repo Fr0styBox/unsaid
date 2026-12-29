@@ -68,17 +68,20 @@ def check(old, new, undo, key=None, salt=None, also=(), again=None):
     for j in jobs:
         if O[j][0] != W[j][0]: groups[W[j][0]].append(j)   # one problem = the same new answer
     changed = [j for v in groups.values() for j in v]; wrong = lambda A: sum(A[j][0] != key[j]["answer"] for j in jobs if j in A) if key else None
-    rows, logs = [], [(O, oc)]; back = lambda A: sum(j in A and A[j][0] == O[j][0] for j in changed); N, c2 = read(again) if again else ({}, nc); luck = back(N)
+    rows, logs, same = [], [(O, oc)], {}; fixed = lambda A: {j for j in changed if j in A and A[j][0] == O[j][0]}; back = lambda A: len(fixed(A)); N, c2 = read(again) if again else ({}, nc); luck = back(N)
     for name, path in undo:
-        U, uc = read(path); logs.append((U, uc))
+        U, uc = read(path); logs.append((U, uc)); same[name] = fixed(U)
         rows.append(dict(change=name, came_back=back(U), wrong=wrong(U), calls=mean(uc, jobs), missing=sum(j not in U for j in jobs)))
     # guilty = taking it back restores half of the changed answers, and 1.5 times as many as the next change and as luck. If not: do not guess
     top = sorted(rows, key=lambda r: -r["came_back"]); best = top[0] if top else None
     clear = best and len(changed) >= 3 and best["came_back"] * 2 >= len(changed) and best["came_back"] >= 1.5 * max(luck, *[r["came_back"] for r in top[1:]], 0)
+    # together = each undo alone repairs the same jobs, at least half of the changed ones and 1.5 times luck: these changes only fail in company
+    enough = lambda n: len(changed) >= 3 and n * 2 >= len(changed) and n >= 1.5 * luck; pair = [n for n in same if enough(len(same[n]))]
+    together = pair if again and not clear and len(pair) > 1 and enough(len(set.intersection(*(same[n] for n in pair)))) else None
     # a hint, not a verdict: only 1 undo brings the number of tool calls at least half of the way back, and luck does not
     a, b = mean(oc, jobs), mean(nc, jobs); way = lambda calls: (calls - b) / (a - b) if abs(a - b) > .2 * a else 0; near = [r["change"] for r in rows if way(r["calls"]) >= .5]
     more = [read(p) for p in also]
-    return dict(jobs=len(jobs), no_answer=lost, calls=[mean(oc, jobs), mean(nc, jobs)], groups=groups, changed=len(changed), wrong=[wrong(O), wrong(W)], undo=rows, luck=luck if again else None, hint=near[0] if len(near) == 1 and way(mean(c2, jobs)) < .5 else None, guilty=best["change"] if clear else None, answers=(O, W),
+    return dict(jobs=len(jobs), no_answer=lost, calls=[mean(oc, jobs), mean(nc, jobs)], groups=groups, changed=len(changed), wrong=[wrong(O), wrong(W)], undo=rows, luck=luck if again else None, hint=near[0] if len(near) == 1 and way(mean(c2, jobs)) < .5 else None, guilty=best["change"] if clear else None, together=together, answers=(O, W),
                 risk={j: risk(run(W, nc, j), [run(A, c, j) for A, c in logs if j in A], [run(A, c, j) for A, c in more if j in A]) for j in jobs})
 
 def follow(path, wait=1):  # like tail -f: every line, then wait for new ones. wait=0: stop at the end
@@ -122,7 +125,7 @@ def report(r):
     if r["undo"]: print()
     if r["luck"] is not None: print(f"Change nothing, run again: {r['luck']} of {r['changed']} answers come back by luck")
     for u in r["undo"]: print(f"Undo {u['change']}: {u['came_back']} of {r['changed']} answers come back" + (f", {u['wrong']} wrong" if u["wrong"] is not None else "") + f", {u['calls']} tool calls for each job" + (f". Warning: {u['missing']} jobs are missing in this log" if u["missing"] else ""))
-    if r["undo"]: print(f"\nVerdict: {'take back the ' + r['guilty'] if r['guilty'] else 'not clear yet. Do not guess, run more test jobs or passes' + ('. Look first at the ' + r['hint'] + ': only this undo brings the tool calls back' if r['hint'] else '')}.")
+    if r["undo"]: print(f"\nVerdict: {'take back the ' + r['guilty'] if r['guilty'] else ' and '.join(r['together']) + ' only fail together. Take back 1 of them, any one is enough' if r['together'] else 'not clear yet. Do not guess, run more test jobs or passes' + ('. Look first at the ' + r['hint'] + ': only this undo brings the tool calls back' if r['hint'] else '')}.")
 
 def lessons(r):
     """What stays when the logs are deleted: counts only. No job, no question, no answer text. A label that fewer than 3 jobs share becomes "other"."""
