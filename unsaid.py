@@ -183,7 +183,7 @@ def report(r):
     if r["undo"]: print(f"\nVerdict: {'take back the ' + r['guilty'] if r['guilty'] else ' and '.join(r['together']) + ' only fail together. Take back 1 of them, any one is enough' if r['together'] else 'not clear yet. Do not guess, run more test jobs or passes' + ('. Look first at the ' + r['hint'] + ': only this undo brings the tool calls back' if r['hint'] else '')}.")
 
 def lessons(r):
-    """What stays when the logs are deleted: counts only. No job, no question, no answer text. A label that fewer than 3 jobs share becomes \"other\"."""
+    """What stays when the logs are deleted: counts only. No job, no question, no answer text. A label that fewer than 3 jobs share becomes "other"."""
     O, W = r["answers"]; seen = collections.Counter(v for j in W if j in O for v in {O[j][0], W[j][0]}); seen.update({b: len(v) for b, v in r["groups"].items() if b.startswith(ACT)}); label = lambda v: v if seen[v] >= 3 else "other"
     return dict(jobs=r["jobs"], calls=r["calls"], changed=dict(collections.Counter(f"{label(O[j][0])} -> {label(b)}" for b, v in r["groups"].items() for j in v)), guilty=r["guilty"], undo=[{k: u[k] for k in ("change", "came_back")} for u in r["undo"]])
 
