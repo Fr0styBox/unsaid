@@ -14,6 +14,8 @@ python unsaid.py --demo
 
 Python 3.9 or newer, nothing to install, no API key. If `python` is not found, use `python3`.
 
+**It comes with a Claude Code skill.** Run `/plugin marketplace add Sudarsh3301/unsaid`, then `/plugin install unsaid@unsaid`. In your own project, type "test my last update with Unsaid", and Claude does the whole check for you. [How it works](#try-it).
+
 **[Watch the film](https://youtu.be/ypNN5XkfUvg)**: 2 minutes. **[Watch a night with Unsaid](https://sudarsh3301.github.io/unsaid/night.html)**: a live control room. **[Read the story](https://sudarsh3301.github.io/unsaid/)**: 1 broken update, from alarm to cause.
 
 `RUN → COMPARE → GROUP → UNDO → LEARN`
