@@ -4,7 +4,15 @@
 
 **Your AI workflow got an update last night. Something broke? Why wait for frustrated users and angry complaints?**
 
-Unsaid is the 24/7 QA department for companies that ship AI products. After every update, it shows what broke and which change did it.
+Unsaid is the 24/7 QA department for companies that ship AI products. After every update, it shows what broke and which change did it. It is for the engineer who must explain why an answer changed. Legal AI is first, then support, shopping and coding agents.
+
+```bash
+git clone https://github.com/Sudarsh3301/unsaid
+cd unsaid
+python unsaid.py --demo
+```
+
+Python 3.9 or newer, nothing to install, no API key. If `python` is not found, use `python3`.
 
 **[Watch a night with Unsaid](https://sudarsh3301.github.io/unsaid/night.html)**: a live control room. **[Read the story](https://sudarsh3301.github.io/unsaid/)**: 1 broken update, from alarm to cause.
 
@@ -22,7 +30,7 @@ Unsaid compared 60 jobs and found 15 changed answers. 13 of them are 1 problem: 
 
 The cheap tool was the obvious suspect. We took it back: still 23 wrong answers, and the AI still made only 4.3 tool calls per job. The tool was innocent. Then we took back "be quick": 16 wrong answers, and 9.4 tool calls per job, almost the 9.7 from before the update. **That was the cause.**
 
-Is it luck? Unsaid also runs the new version again and changes nothing. A change must beat that run too.
+Is it luck? Unsaid also runs the new version again and changes nothing. A change must beat that run too. If it does not, Unsaid says "not clear yet" and does not guess.
 
 | Of the 15 changed answers | Come back |
 |---|---|
@@ -126,7 +134,7 @@ A real run. The agent fixed 3 things and stopped, with no error. All 6 other run
 
 ## Try it
 
-Python 3.9 or newer, nothing to install.
+From the `unsaid` folder, with Python 3.9 or newer:
 
 ```bash
 python unsaid.py --demo
@@ -146,7 +154,7 @@ Undo instructions: 11 of 15 answers come back, 16 wrong, 9.4 tool calls for each
 Verdict: take back the instructions.
 ```
 
-With your own agent:
+**With your own agent.** It must end each job with a short answer: yes or no, a category, or an action. Free text is next. You write the 2 setup files and the command that runs your agent:
 
 ```bash
 python unsaid.py --old old.jsonl --new new.jsonl --setup old.json new.json --run "python agent.py {setup} {out}"
@@ -158,7 +166,7 @@ The tool ranks the changed answers with the engine, highest risk first. Did anot
 
 ## Data and next steps
 
-The demo uses recorded runs: our own small legal agent on 60 public NDAs (we ran the new version 4 times: 22, 24, 17 and 25 wrong, and the story uses the second pass), and public runs of phone support and coding agents. Next: free-text answers, and a better answer for the user while he is still in the chat.
+The demo uses recorded runs: our own small legal agent on 60 public NDAs (we ran the new version 4 times: 22, 24, 17 and 25 wrong, and the story uses the second pass), and public runs of phone support and coding agents. Next: free-text answers.
 
 Every test: [Jev and Unsaid](phone/results/E18.md), [the engine](phone/results/E17.md), [versions](phone/results/E16.md), [single runs](phone/results/E15.md), [all results](phone/results). Run them yourself: [engine](engine/bench.py), [phone](phone/README.md), [versions](versions/README.md).
 
